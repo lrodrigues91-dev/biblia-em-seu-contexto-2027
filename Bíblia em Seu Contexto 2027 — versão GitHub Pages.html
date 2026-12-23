@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bíblia em Seu Contexto 2027 — plataforma gratuita de leitura bíblica canônica e cronológica em 365 ou 730 dias. Leia. Compreenda. Viva.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23fff' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<title>Bíblia em Seu Contexto 2027 — Leia. Compreenda. Viva.</title>
+<style>
+:root{
+  --bg:#ffffff; --ink:#111111; --muted:#595959; --faint:#8a8a8a;
+  --line:#dedede; --line-strong:#111111; --soft:#f4f4f2; --soft2:#ececea;
+  --inv-bg:#111111; --inv-ink:#ffffff; --inv-muted:#c9c9c9;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d0d0d; --ink:#f2f2f0; --muted:#b5b5b0; --faint:#7d7d78;
+    --line:#2b2b29; --line-strong:#f2f2f0; --soft:#171716; --soft2:#1f1f1e;
+    --inv-bg:#f2f2f0; --inv-ink:#111111; --inv-muted:#444440;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--ink);outline-offset:2px;
+}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{padding:0 32px}}
+
+/* ---------- masthead ---------- */
+.masthead{padding:34px 0 0}
+.masthead .over{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.masthead h1{
+  font-family:var(--serif);font-weight:600;letter-spacing:-.01em;
+  font-size:clamp(40px,8.5vw,76px);line-height:1.02;margin:0;
+}
+.masthead h1 .dim{color:var(--faint)}
+.masthead .sub{margin:16px 0 0;max-width:640px;color:var(--muted);font-size:18px}
+.stats{
+  display:flex;flex-wrap:wrap;gap:0;margin:26px 0 0;border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line);
+}
+.stats div{flex:1 1 140px;padding:14px 16px 14px 0}
+.stats b{display:block;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.1}
+.stats span{font-size:13px;color:var(--muted)}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky;top:0;z-index:40;background:var(--bg);
+  border-bottom:1px solid var(--line);margin-top:8px;
+}
+.tabs .wrap{display:flex;gap:4px;padding-top:8px;padding-bottom:8px}
+.tab{
+  flex:1;min-height:48px;border:1px solid transparent;background:transparent;border-radius:999px;
+  font-size:16px;font-weight:600;color:var(--muted);padding:10px 6px;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.tab svg{width:19px;height:19px;flex:none}
+.tab[aria-selected="true"]{background:var(--inv-bg);color:var(--inv-ink)}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]:hover{color:var(--inv-ink)}
+@media(max-width:719px){
+  .tabs{
+    position:fixed;top:auto;left:0;right:0;bottom:0;margin:0;
+    border-bottom:0;border-top:1px solid var(--line);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .tabs .wrap{padding:8px 10px;gap:2px}
+  .tab{flex-direction:column;gap:2px;font-size:12px;min-height:56px;border-radius:14px;padding:7px 2px}
+  .tab svg{width:21px;height:21px}
+  body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .masthead{padding-top:24px}
+}
+
+main{padding:30px 0 10px}
+.view{display:none}
+.view.active{display:block}
+h2{font-family:var(--serif);font-size:clamp(28px,5vw,40px);font-weight:600;line-height:1.12;margin:0 0 8px}
+h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:0 0 6px}
+.lead{color:var(--muted);max-width:680px;margin:0 0 22px}
+.small{font-size:14px;color:var(--muted)}
+.tiny{font-size:13px;color:var(--muted)}
+
+/* ---------- buttons & chips ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:11px 20px;border-radius:999px;border:1px solid var(--line-strong);
+  background:var(--bg);color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;
+}
+.btn.primary{background:var(--inv-bg);color:var(--inv-ink);border-color:var(--inv-bg)}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.btn.small-btn{min-height:44px;padding:8px 16px;font-size:15px}
+.btn:disabled{opacity:.38;cursor:default}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--muted);
+}
+.chip.solid{background:var(--inv-bg);color:var(--inv-ink);border-color:var(--inv-bg)}
+
+/* ---------- continue / day ---------- */
+.continue{
+  background:var(--inv-bg);color:var(--inv-ink);border-radius:20px;
+  padding:24px;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+}
+.continue .k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--inv-muted);margin:0 0 6px}
+.continue .big{font-family:var(--serif);font-size:clamp(24px,4.5vw,34px);line-height:1.15;margin:0}
+.continue .meta{color:var(--inv-muted);margin:6px 0 0;font-size:15px}
+.continue .btn{background:var(--inv-ink);color:var(--inv-bg);border-color:var(--inv-ink)}
+.continue .btn.alt{background:transparent;color:var(--inv-ink);border-color:var(--inv-muted)}
+
+.dayhead{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;
+  border-bottom:2px solid var(--line-strong);padding-bottom:18px}
+.daynum{font-family:var(--serif);font-size:clamp(56px,12vw,96px);line-height:.95;font-weight:600}
+.daynum small{display:block;font-family:var(--sans);font-size:13px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:700}
+.reading{font-family:var(--serif);font-size:clamp(28px,6vw,46px);line-height:1.12;font-weight:600;margin:0}
+.daymeta{color:var(--muted);margin:8px 0 0}
+.progress{height:8px;background:var(--soft2);border-radius:99px;overflow:hidden;margin:18px 0 6px}
+.progress i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .35s ease}
+@media(prefers-reduced-motion:reduce){.progress i{transition:none}}
+.progress-label{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+
+.guide{display:grid;grid-template-columns:1fr;gap:0;margin:10px 0 6px}
+@media(min-width:820px){.guide{grid-template-columns:1fr 1fr;column-gap:44px}}
+.guide section{border-top:1px solid var(--line);padding:20px 0 6px}
+.guide .no{font-family:var(--serif);font-size:15px;color:var(--faint)}
+.guide h3{margin:2px 0 8px}
+.guide p{margin:0 0 14px}
+.guide .booktag{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.guide .booktag:first-of-type{margin-top:0}
+
+.notes{margin:22px 0 0;border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--soft)}
+.notes label{font-weight:700;display:block;margin-bottom:4px}
+.notes textarea{
+  width:100%;min-height:128px;border:1px solid var(--line);border-radius:10px;background:var(--bg);
+  padding:14px;font-size:17px;line-height:1.55;resize:vertical;margin-top:10px;
+}
+.notes .save-state{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+.dayactions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px;align-items:center}
+.dayactions .spacer{flex:1}
+.jump{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.jump input[type=number]{width:96px;min-height:48px;border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;background:var(--bg);font-size:16px}
+select,input[type=date]{
+  min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);
+  padding:10px 12px;font-size:16px;max-width:100%;
+}
+
+/* ---------- plan choices ---------- */
+.choicegrid{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 26px}
+@media(min-width:820px){.choicegrid{grid-template-columns:1fr 1fr}}
+.choice{
+  text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:var(--radius);
+  padding:20px;min-height:48px;width:100%;
+}
+.choice .t{font-family:var(--serif);font-size:24px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.choice .d{color:var(--muted);margin:8px 0 0;font-size:15px}
+.choice .mark{width:26px;height:26px;border:2px solid var(--line);border-radius:50%;flex:none;position:relative}
+.choice[aria-pressed="true"]{border:2px solid var(--line-strong);padding:19px}
+.choice[aria-pressed="true"] .mark{border-color:var(--ink)}
+.choice[aria-pressed="true"] .mark::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ink)}
+.panel{border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:0 0 18px}
+.panel.dark{background:var(--inv-bg);color:var(--inv-ink);border-color:var(--inv-bg)}
+.panel.dark .small,.panel.dark .tiny{color:var(--inv-muted)}
+.panel h3{margin-bottom:8px}
+.panel p{margin:0 0 12px}
+.panel p:last-child{margin-bottom:0}
+.kv{display:grid;grid-template-columns:1fr;gap:0;margin:14px 0 0}
+@media(min-width:640px){.kv{grid-template-columns:1fr 1fr;column-gap:36px}}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:700;text-align:right}
+ul.clean{margin:8px 0;padding-left:20px}
+ul.clean li{margin:6px 0}
+.fieldrow{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:6px 0 4px}
+.fieldrow label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+
+/* ---------- journey ---------- */
+.jstats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:0 0 24px}
+@media(min-width:820px){.jstats{grid-template-columns:repeat(4,1fr)}}
+.jstat{border-top:2px solid var(--line-strong);padding-top:12px}
+.jstat b{font-family:var(--serif);font-size:36px;font-weight:600;display:block;line-height:1.05}
+.jstat span{color:var(--muted);font-size:14px}
+.month{margin:26px 0 0}
+.month h3{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.month h3 span{font-family:var(--sans);font-size:13px;color:var(--muted);font-weight:600}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.cell{
+  min-height:52px;border:1px solid var(--line);background:var(--bg);border-radius:12px;
+  font-weight:700;font-size:15px;padding:6px 2px;position:relative;line-height:1.15;
+}
+.cell small{display:block;font-size:10px;font-weight:600;color:var(--faint);letter-spacing:.02em}
+.cell.done{background:var(--inv-bg);color:var(--inv-ink);border-color:var(--inv-bg)}
+.cell.done small{color:var(--inv-muted)}
+.cell.current{border:2px solid var(--line-strong)}
+.cell.today::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:currentColor}
+.cell.dim{opacity:.28}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted);margin:14px 0 0}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:5px;border:1px solid var(--line);vertical-align:-3px;margin-right:6px}
+.legend i.done{background:var(--inv-bg);border-color:var(--inv-bg)}
+.legend i.cur{border:2px solid var(--line-strong)}
+
+/* ---------- studies ---------- */
+.study-layout{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:900px){
+  .study-layout{grid-template-columns:300px 1fr}
+  .weeklist{max-height:72vh;overflow:auto;padding-right:6px}
+}
+.weeklist{display:none}
+@media(min-width:900px){.weeklist{display:block}}
+.weekbtn{
+  display:block;width:100%;text-align:left;background:var(--bg);border:0;border-bottom:1px solid var(--line);
+  padding:13px 10px;min-height:52px;border-radius:8px;
+}
+.weekbtn b{display:block;font-size:15px}
+.weekbtn span{font-size:13px;color:var(--muted)}
+.weekbtn[aria-current="true"]{background:var(--soft2)}
+.weeknav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px}
+.weeknav select{flex:1;min-width:180px}
+@media(min-width:900px){.weeknav select{display:none}}
+.study-head{border-bottom:2px solid var(--line-strong);padding-bottom:16px;margin-bottom:6px}
+.study-head .reading{font-size:clamp(26px,5vw,38px)}
+
+/* ---------- church ---------- */
+.demo-banner{
+  border:2px dashed var(--line-strong);border-radius:var(--radius);padding:18px 20px;margin:0 0 22px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.demo-banner .tag{background:var(--inv-bg);color:var(--inv-ink);font-weight:800;font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;border-radius:6px;padding:5px 9px;flex:none;margin-top:2px}
+.demo-banner p{margin:0}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:0 0 22px}
+@media(min-width:820px){.metrics{grid-template-columns:repeat(4,1fr)}}
+.metric{border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.metric b{font-family:var(--serif);font-size:34px;display:block;line-height:1.05}
+.metric span{color:var(--muted);font-size:14px}
+
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;color:var(--muted);font-size:14px}
+footer p{margin:0 0 10px;max-width:760px}
+.notice{border-left:3px solid var(--line-strong);padding:4px 0 4px 16px;margin:18px 0;color:var(--muted)}
+.notice strong{color:var(--ink)}
+@media print{
+  .tabs,.dayactions,.jump,.btnrow,.weeknav{display:none!important}
+  body{padding-bottom:0}
+  .view{display:none}.view.active{display:block}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="over">Bíblia em Seu Contexto · 2027</p>
+    <h1>Leia. <span class="dim">Compreenda.</span> Viva.</h1>
+    <p class="sub">Uma jornada gratuita por toda a Bíblia — com o contexto de cada leitura, uma explicação central, reflexão e aplicação para o dia a dia.</p>
+    <div class="stats" aria-label="Resumo do projeto">
+      <div><b>66</b><span>livros, de Gênesis a Apocalipse</span></div>
+      <div><b>1.189</b><span>capítulos, nenhum omitido</span></div>
+      <div><b>365 / 730</b><span>dias, você escolhe o ritmo</span></div>
+      <div><b>R$ 0</b><span>custo para ler e publicar</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Seções da plataforma">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" id="tab-inicio" aria-controls="view-inicio" aria-selected="true" data-view="inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</button>
+    <button class="tab" role="tab" id="tab-planos" aria-controls="view-planos" aria-selected="false" data-view="planos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Planos</button>
+    <button class="tab" role="tab" id="tab-jornada" aria-controls="view-jornada" aria-selected="false" data-view="jornada">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h1"/></svg>Jornada</button>
+    <button class="tab" role="tab" id="tab-estudos" aria-controls="view-estudos" aria-selected="false" data-view="estudos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Estudos</button>
+    <button class="tab" role="tab" id="tab-igreja" aria-controls="view-igreja" aria-selected="false" data-view="igreja">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M10 4h4"/><path d="M5 21V11l7-4 7 4v10"/><path d="M3 21h18"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg>Igreja</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= INÍCIO ================= -->
+<section class="view active" id="view-inicio" role="tabpanel" aria-labelledby="tab-inicio">
+  <div class="continue" id="continueCard"></div>
+  <div id="dayArea"></div>
+</section>
+
+<!-- ================= PLANOS ================= -->
+<section class="view" id="view-planos" role="tabpanel" aria-labelledby="tab-planos">
+  <h2>Escolha o seu caminho</h2>
+  <p class="lead">Dois métodos, dois ritmos. Nos quatro caminhos você lê os 66 livros e os 1.189 capítulos por inteiro — muda apenas a ordem e a velocidade.</p>
+
+  <h3>1 · Método de leitura</h3>
+  <div class="choicegrid" id="methodChoices" style="margin-top:14px">
+    <button class="choice" data-method="canonico" aria-pressed="true">
+      <span class="t">Canônico <span class="mark" aria-hidden="true"></span></span>
+      <span class="d">Na ordem tradicional da Bíblia, de Gênesis a Apocalipse. É o caminho mais simples para quem está começando e quer conhecer a estrutura das Escrituras.</span>
+    </button>
+    <button class="choice" data-method="cronologico" aria-pressed="false">
+      <span class="t">Cronológico <span class="mark" aria-hidden="true"></span></span>
+      <span class="d">Na sequência histórica aproximada dos acontecimentos: Jó junto aos patriarcas, Salmos no tempo de Davi, os profetas ao lado dos reis, as cartas no tempo de Atos.</span>
+    </button>
+  </div>
+
+  <h3>2 · Ritmo</h3>
+  <div class="choicegrid" id="durationChoices" style="margin-top:14px">
+    <button class="choice" data-duration="365" aria-pressed="true">
+      <span class="t">365 dias <span class="mark" aria-hidden="true"></span></span>
+      <span class="d">A Bíblia inteira em um ano: 3 ou 4 capítulos por dia. Ritmo firme, ideal para campanhas da igreja ao longo de 2027.</span>
+    </button>
+    <button class="choice" data-duration="730" aria-pressed="false">
+      <span class="t">730 dias <span class="mark" aria-hidden="true"></span></span>
+      <span class="d">A Bíblia inteira em dois anos: 1 ou 2 capítulos por dia. Mais espaço para meditar, anotar e conversar sobre cada texto.</span>
+    </button>
+  </div>
+
+  <div class="panel">
+    <h3>3 · Data de início</h3>
+    <p class="small">A data de início define qual é o “dia de hoje” do plano. O projeto foi pensado para começar em 1º de janeiro de 2027, mas você pode começar quando quiser — o progresso é seu, neste aparelho.</p>
+    <div class="fieldrow">
+      <div>
+        <label for="startDate">Começar em</label>
+        <input type="date" id="startDate">
+      </div>
+      <button class="btn small-btn" id="startTodayBtn" type="button">Começar hoje</button>
+      <button class="btn small-btn ghost" id="start2027Btn" type="button">1º de janeiro de 2027</button>
+    </div>
+    <div id="planSummary"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Como a leitura é distribuída</h3>
+    <p>Os 1.189 capítulos são distribuídos de forma contínua, sem pular nenhum: no plano de 365 dias são 3 ou 4 capítulos por dia; no de 730 dias, 1 ou 2. Por isso, alguns dias terminam um livro e já começam o próximo — a referência do dia mostra exatamente onde você está.</p>
+    <p class="small">Capítulos muito longos, como o Salmo 119, pedem uma pausa maior. O plano é um guia, não uma cobrança: se atrasar, continue de onde parou, sem tentar “pagar” vários dias de uma vez.</p>
+    <div id="coverageCheck"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Sobre a ordem cronológica — com ressalvas</h3>
+    <p>A ordem cronológica aqui é <strong>aproximada e por livro</strong>: ela aproxima cada livro do período em que seus acontecimentos se passam, mas não é uma reconstrução exata dia a dia. Alguns pontos são debatidos entre estudiosos e devem ser lidos como hipótese, não como certeza:</p>
+    <ul class="clean">
+      <li><strong>Jó</strong> é colocado no tempo dos patriarcas pelo cenário da história; a data em que o livro foi escrito é discutida.</li>
+      <li><strong>Salmos</strong> reúne poemas de vários séculos; fica junto a Davi, seu autor mais associado, mas nem todos os salmos são dele nem da época dele.</li>
+      <li><strong>Obadias e Joel</strong> têm datação especialmente debatida; a posição deles é uma das propostas possíveis.</li>
+      <li><strong>Isaías, Daniel e Hebreus</strong> têm autoria e data discutidas; a posição adotada segue a leitura tradicional, sem esconder o debate.</li>
+      <li><strong>Crônicas</strong> reconta a história de Israel a partir de uma época posterior; por isso fecha o Antigo Testamento nesta ordem, como uma releitura.</li>
+      <li>Os <strong>quatro Evangelhos</strong> contam a mesma história de Jesus por ângulos diferentes — lê-los em sequência não significa que os fatos se repetiram quatro vezes.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>O texto bíblico e a licença</h3>
+    <p>A tradução desejada inicialmente, a <strong>ARA (Almeida Revista e Atualizada)</strong>, é protegida por direitos autorais da Sociedade Bíblica do Brasil e <strong>não é usada aqui sem autorização</strong>.</p>
+    <p>A referência desta plataforma é a <strong>Bíblia Livre (BLIVRE)</strong> — tradução em português brasileiro atualizada a partir da Almeida de 1819, © 2018 Diego Santos, Mario Sérgio e Marco Teles, sob licença <strong>Creative Commons Atribuição (CC BY)</strong>: pode ser copiada, compartilhada e usada gratuitamente, desde que fonte e autores sejam creditados. É essa licença aberta que permite ao projeto ser gratuito de verdade.</p>
+    <p class="small">Nesta versão leve, feita para abrir rápido em qualquer celular e ser publicada no GitHub Pages, o texto integral não vem embutido na página: cada dia indica livro e capítulos, e você lê na sua Bíblia ou na Bíblia Livre completa em PDF. Se um dia a igreja obtiver autorização para outra tradução, basta trocar a fonte do texto — planos, progresso e anotações continuam os mesmos.</p>
+    <p><a class="btn small-btn" href="https://eBible.org/pdf/porbr2018/porbr2018_a4.pdf" target="_blank" rel="noopener">Abrir a Bíblia Livre completa (PDF)</a></p>
+  </div>
+</section>
+
+<!-- ================= JORNADA ================= -->
+<section class="view" id="view-jornada" role="tabpanel" aria-labelledby="tab-jornada">
+  <h2>Sua jornada</h2>
+  <p class="lead">Progresso, calendário e continuidade — tudo salvo neste navegador, neste aparelho. Toque em qualquer dia para abrir a leitura.</p>
+  <div id="journeyArea"></div>
+</section>
+
+<!-- ================= ESTUDOS ================= -->
+<section class="view" id="view-estudos" role="tabpanel" aria-labelledby="tab-estudos">
+  <h2>Estudo da semana</h2>
+  <p class="lead">Uma vez por semana, pare e aprofunde: tema, contexto histórico e cultural, explicação, conexões, perguntas para conversar e um desafio prático.</p>
+  <div class="study-layout">
+    <div class="weeklist" id="weekList" aria-label="Semanas do plano"></div>
+    <div>
+      <div class="weeknav">
+        <button class="btn small-btn" id="weekPrev" type="button">← Semana anterior</button>
+        <select id="weekSelect" aria-label="Escolher semana"></select>
+        <button class="btn small-btn" id="weekNext" type="button">Próxima semana →</button>
+      </div>
+      <div id="weekArea"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IGREJA ================= -->
+<section class="view" id="view-igreja" role="tabpanel" aria-labelledby="tab-igreja">
+  <h2>Área da igreja</h2>
+  <p class="lead">A estrutura pensada para acompanhar a leitura da comunidade — apresentada com honestidade sobre o que esta versão faz e o que ainda não faz.</p>
+
+  <div class="demo-banner">
+    <span class="tag">Demonstração</span>
+    <p><strong>Esta é apenas a estrutura demonstrativa do painel.</strong> Nesta versão estática e gratuita <strong>não há login, autenticação real nem dados de participantes</strong> — os números abaixo estão vazios de propósito. Um painel de verdade exige um serviço de contas e banco de dados, com acesso protegido por senha e permissões, e será uma etapa futura.</p>
+  </div>
+
+  <div class="metrics" aria-label="Indicadores previstos (ainda sem dados)">
+    <div class="metric"><b>—</b><span>Participantes inscritos</span></div>
+    <div class="metric"><b>—</b><span>Adesão ao plano (%)</span></div>
+    <div class="metric"><b>—</b><span>Progresso médio da igreja</span></div>
+    <div class="metric"><b>—</b><span>Leituras concluídas na semana</span></div>
+  </div>
+
+  <div class="panel">
+    <h3>O que o painel terá quando for ativado</h3>
+    <ul class="clean">
+      <li><strong>Acompanhamento coletivo:</strong> quantas pessoas estão lendo e em que ponto do plano a igreja está.</li>
+      <li><strong>Relatórios de adesão:</strong> participação por semana, para a liderança cuidar de quem ficou para trás.</li>
+      <li><strong>Campanhas de leitura:</strong> por exemplo, “2027: a Bíblia inteira em 365 dias”, com meta e período definidos.</li>
+      <li><strong>Gestão de participantes:</strong> convites e organização por grupos, células ou ministérios.</li>
+      <li><strong>Estatísticas gerais:</strong> livros mais lidos, semanas de maior engajamento e conclusão do plano.</li>
+    </ul>
+  </div>
+
+  <div class="panel dark">
+    <h3>Privacidade das anotações</h3>
+    <p>As anotações pessoais de cada leitor <strong>não são acessíveis à igreja</strong> — nem agora, nem no painel futuro. Nesta versão, elas nem saem do aparelho: ficam salvas apenas no navegador de quem escreve. O painel coletivo, quando existir, trabalhará somente com números de participação e progresso, nunca com o conteúdo das anotações.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Publicar gratuitamente no GitHub Pages</h3>
+    <p>Esta página é um único arquivo <strong>index.html</strong>, sem servidor e sem custo. Para colocá-la no ar no repositório <strong>biblia-em-seu-contexto-2027</strong>:</p>
+    <ul class="clean">
+      <li>Baixe o arquivo desta página no botão abaixo (ou use o arquivo entregue pelo projeto).</li>
+      <li>No repositório, envie o arquivo com o nome exato <strong>index.html</strong> para a branch <strong>main</strong>.</li>
+      <li>Abra <strong>Settings → Pages</strong>, escolha <strong>Deploy from a branch</strong>, branch <strong>main</strong> e pasta <strong>/ (root)</strong>, e salve.</li>
+      <li>Aguarde a publicação e <strong>abra o endereço que o próprio GitHub mostrar</strong> para confirmar que a página carrega antes de compartilhar com a igreja.</li>
+    </ul>
+    <p class="small">O endereço público só deve ser divulgado depois dessa verificação — por isso ele não está escrito aqui. Depois de publicada, a página abre no Safari do iPhone e do iPad e no Chrome do Android, direto pelo link, sem instalar nada.</p>
+    <div class="btnrow">
+      <button class="btn primary" id="downloadBtn" type="button">Baixar este index.html</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Próximas etapas do projeto</h3>
+    <ul class="clean">
+      <li>Publicar esta versão no GitHub Pages e testar o link no iPad, no iPhone e no Android.</li>
+      <li>Avaliar um serviço gratuito de contas e sincronização (com limites claros, sem risco de cobrança) para o leitor continuar em outro aparelho.</li>
+      <li>Só então ativar o painel da igreja com autenticação real e permissões.</li>
+      <li>Estudar a autorização de uma tradução adicional, se a igreja desejar, mantendo a Bíblia Livre como base livre.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Bíblia em Seu Contexto 2027</strong> — Leia. Compreenda. Viva. Plataforma gratuita de leitura e estudo bíblico.</p>
+    <p>Texto bíblico de referência: Bíblia Livre (BLIVRE), © 2018 Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição (CC BY) — reprodução permitida com crédito de fonte e autores. A ARA não é utilizada sem autorização da Sociedade Bíblica do Brasil.</p>
+    <p>Progresso e anotações ficam salvos apenas neste navegador, neste aparelho. Trocar de aparelho ou limpar os dados do navegador apaga esse registro — use “Exportar meus dados” na aba Jornada para guardar uma cópia.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ============================================================
+   Bíblia em Seu Contexto 2027 — versão GitHub Pages
+   Arquivo único, sem servidor e sem custo.
+   Dados do leitor: localStorage deste navegador.
+   ============================================================ */
+
+/* ---------- Os 66 livros ----------
+   [nome, abreviação, capítulos, gênero, época/cenário, tema,
+    contexto, explicação central, pergunta de reflexão, aplicação prática, conexões] */
+var BOOKS = [
+["Gênesis","Gn",50,"narrativa","Das origens aos patriarcas","Criação, queda e promessa",
+ "Abre a Bíblia com a criação do mundo, a entrada do pecado e a história de Abraão, Isaque, Jacó e José. O povo da promessa ainda é apenas uma família, vivendo entre Canaã e o Egito.",
+ "Deus cria um mundo bom, o ser humano se afasta dele, e Deus inicia um plano de restauração por meio de uma família escolhida para abençoar todas as nações.",
+ "Onde você percebe a promessa de Deus avançando na sua história, mesmo em meio a falhas e esperas?",
+ "Agradeça por uma promessa de Deus e dê hoje um passo concreto de obediência ligado a ela.",
+ "Êxodo · Salmos 8 e 104 · Romanos 4"],
+["Êxodo","Êx",40,"narrativa","Saída do Egito e aliança no Sinai","Libertação e aliança",
+ "Israel, escravizado no Egito, é libertado por Deus por meio de Moisés, atravessa o mar e recebe a Lei e o tabernáculo no monte Sinai.",
+ "Deus ouve o clamor do seu povo, liberta com mão forte e forma uma nação santa para viver em aliança com ele.",
+ "De que escravidão — hábito, medo ou culpa — Deus já libertou você, e o que ainda prende o seu coração?",
+ "Faça memória da sua libertação: conte a alguém, com gratidão, o que Deus já fez por você.",
+ "Gênesis · Levítico · Hebreus 3–4"],
+["Levítico","Lv",27,"lei","Israel acampado no Sinai","Santidade e adoração",
+ "Manual de culto e vida santa para um povo recém-libertado: sacrifícios, sacerdócio, pureza, festas e o chamado “sede santos, porque eu sou santo”.",
+ "Um Deus santo habita no meio do povo; a adoração e a vida diária precisam refletir o caráter dele.",
+ "Que área da sua vida diária — palavras, corpo, dinheiro, tempo — precisa ser tratada como santa?",
+ "Separe um momento de consagração hoje e entregue a Deus uma área concreta da sua rotina.",
+ "Êxodo · Números · Hebreus 9–10"],
+["Números","Nm",36,"narrativa","Quarenta anos no deserto","Fé e murmuração no caminho",
+ "Censos, marchas e crises de um povo que, por incredulidade, passa quarenta anos no deserto até surgir uma nova geração pronta para entrar na terra.",
+ "Deus sustenta o povo no deserto, mas a murmuração e a incredulidade atrasam a entrada na promessa.",
+ "Você está confiando em Deus no caminho ou apenas reclamando da demora?",
+ "Troque uma reclamação de hoje por uma oração de confiança e um passo de obediência.",
+ "Deuteronômio · Salmos 78 · 1 Coríntios 10"],
+["Deuteronômio","Dt",34,"lei","Às portas da terra prometida","Amar a Deus de todo o coração",
+ "Os discursos finais de Moisés: ele repete a Lei a uma nova geração e a chama a amar a Deus e guardar a aliança ao entrar em Canaã.",
+ "A obediência nasce do amor: ouvir a Deus, lembrar o que ele fez e ensiná-lo aos filhos em casa e no caminho.",
+ "O que você tem ensinado, com a vida, a quem convive com você?",
+ "Leia um trecho em voz alta com alguém da sua casa e conversem sobre o que Deus pede de vocês.",
+ "Josué · Mateus 22 · Romanos 10"],
+["Josué","Js",24,"narrativa","Entrada e conquista de Canaã","Coragem para tomar posse",
+ "Sob a liderança de Josué, Israel atravessa o Jordão, conquista cidades e reparte a terra entre as tribos, cumprindo promessas antigas.",
+ "Deus cumpre o que prometeu; o povo precisa de coragem e fidelidade para viver na terra sem se misturar com a idolatria ao redor.",
+ "Que “terra” Deus já colocou diante de você e está esperando coragem para ocupar?",
+ "Dê o primeiro passo numa decisão que você vem adiando por medo.",
+ "Deuteronômio · Juízes · Hebreus 11"],
+["Juízes","Jz",21,"narrativa","Tribos sem rei, ciclos de queda","Quando cada um faz o que quer",
+ "Depois de Josué, Israel entra num ciclo repetido: afastamento, opressão, clamor e libertação por meio de juízes como Débora, Gideão e Sansão.",
+ "Sem um rei e sem fidelidade, o povo se corrompe; mesmo assim, Deus levanta libertadores por misericórdia.",
+ "Em que ciclo repetido da sua vida você precisa clamar a Deus em vez de se acostumar?",
+ "Identifique um padrão que se repete e peça ajuda — a Deus e a uma pessoa de confiança — para quebrá-lo.",
+ "Rute · 1 Samuel · Salmos 106"],
+["Rute","Rt",4,"narrativa","No tempo dos juízes","Lealdade e redenção",
+ "Uma viúva moabita, Rute, escolhe ficar com a sogra Noemi e com o Deus de Israel; sua fidelidade a conduz à família de Davi e de Jesus.",
+ "Deus escreve redenção por meio de pessoas comuns, leais e generosas, inclusive estrangeiras.",
+ "A quem você pode demonstrar lealdade prática nesta semana, sem esperar retorno?",
+ "Faça um gesto concreto de cuidado por alguém enlutado, sozinho ou esquecido.",
+ "Juízes · Mateus 1 · Salmos 146"],
+["1 Samuel","1Sm",31,"narrativa","Do profeta Samuel ao rei Saul","Deus levanta e rejeita reis",
+ "O nascimento de Samuel, a arca capturada, a unção de Saul e depois de Davi: Israel pede um rei e aprende que Deus olha o coração.",
+ "Deus governa a história, levanta líderes e rejeita a obediência pela metade; o coração importa mais que a aparência.",
+ "Você tem obedecido a Deus por inteiro ou apenas na parte que convém?",
+ "Corrija hoje uma “meia obediência” que você sabe que precisa alinhar.",
+ "2 Samuel · Salmos 51 · Atos 13"],
+["2 Samuel","2Sm",24,"narrativa","O reinado de Davi","Um rei segundo o coração de Deus — e suas quedas",
+ "Davi unifica o reino, recebe a promessa de uma dinastia eterna, mas também cai em adultério e violência, colhendo consequências dentro da própria casa.",
+ "Deus firma uma promessa eterna à casa de Davi, e nem o rei está acima da Palavra: pecado tem consequência, arrependimento tem perdão.",
+ "Como você reage quando é confrontado: com defesa ou com arrependimento?",
+ "Confesse a Deus, sem desculpas, algo que você tem escondido, e repare o que for possível.",
+ "1 Reis · Salmos 51 · Lucas 1"],
+["1 Reis","1Rs",22,"narrativa","Salomão e a divisão do reino","Glória, idolatria e profetas",
+ "Salomão constrói o templo e acumula sabedoria e riqueza, mas se afasta de Deus; o reino se divide e profetas como Elias confrontam reis idólatras.",
+ "A fidelidade a Deus sustenta o reino; a idolatria — mesmo disfarçada de sucesso — o corrói por dentro.",
+ "Que “sucesso” tem disputado o lugar de Deus no seu coração?",
+ "Retire hoje um excesso que tem roubado seu tempo e sua devoção a Deus.",
+ "2 Reis · Provérbios · Tiago 5"],
+["2 Reis","2Rs",25,"narrativa","Da queda de Israel ao exílio de Judá","Advertências ignoradas",
+ "Reis maus e alguns fiéis se sucedem; Israel cai diante da Assíria e Judá, depois de séculos de advertência profética, é levado cativo à Babilônia.",
+ "Deus é paciente e avisa por meio dos profetas, mas a idolatria persistente termina em juízo — sem apagar a esperança de restauração.",
+ "Que advertência de Deus você tem ouvido repetidamente e adiado atender?",
+ "Responda hoje, com uma atitude prática, ao que Deus já lhe mostrou há tempos.",
+ "Jeremias · Ezequiel · Lamentações"],
+["1 Crônicas","1Cr",29,"história","Releitura da história até Davi","Memória para um povo restaurado",
+ "Genealogias e a história de Davi recontadas para os judeus que voltaram do exílio, destacando o templo, o louvor e a aliança.",
+ "Lembrar quem somos e o que Deus fez sustenta a identidade de um povo que está recomeçando.",
+ "Que lembrança da fidelidade de Deus precisa ser contada de novo na sua família?",
+ "Conte a alguém mais novo uma história de como Deus agiu na sua vida ou na sua igreja.",
+ "2 Samuel · 2 Crônicas · Salmos 105"],
+["2 Crônicas","2Cr",36,"história","De Salomão ao retorno do exílio","Templo, reis e arrependimento",
+ "A história dos reis de Judá com foco no templo e nas reformas dos reis fiéis, até a queda de Jerusalém e o decreto de retorno de Ciro.",
+ "Quando o povo se humilha e busca a Deus, há restauração; a adoração verdadeira renova a nação.",
+ "O que precisaria ser “reformado” na sua vida de adoração?",
+ "Reorganize um tempo fixo da semana para adorar a Deus sem pressa e sem distrações.",
+ "1 Crônicas · Esdras · 2 Crônicas 7:14"],
+["Esdras","Ed",10,"história","Retorno do exílio e reconstrução do templo","Recomeçar com a Palavra",
+ "Grupos de exilados voltam da Babilônia, reconstroem o altar e o templo e, sob Esdras, reaprendem a Lei de Deus.",
+ "Deus cumpre a promessa de restauração e usa a Palavra para reconstruir um povo por dentro.",
+ "Que reconstrução da sua vida precisa começar pela Palavra, e não só pela força de vontade?",
+ "Retome um hábito de leitura e oração que ficou para trás, começando pequeno e constante.",
+ "Neemias · Ageu · Zacarias"],
+["Neemias","Ne",13,"história","Reconstrução dos muros de Jerusalém","Oração, trabalho e coragem",
+ "Neemias deixa a corte persa, organiza o povo para reconstruir os muros em meio a oposição e conduz reformas de justiça e adoração.",
+ "Oração e ação caminham juntas: Deus levanta líderes que choram pelo povo, planejam e perseveram.",
+ "Que “muro caído” ao seu redor Deus está chamando você a ajudar a reconstruir?",
+ "Convide alguém e dê o primeiro passo prático num projeto de restauração da sua comunidade.",
+ "Esdras · Salmos 127 · Atos 6"],
+["Ester","Et",10,"narrativa","Judeus sob o Império Persa","Coragem no tempo certo",
+ "Uma jovem judia se torna rainha da Pérsia e arrisca a vida para salvar seu povo de um decreto de extermínio. O nome de Deus não aparece, mas sua providência é evidente.",
+ "Deus age nos bastidores da história e coloca pessoas em lugares estratégicos “para um tempo como este”.",
+ "Para que “tempo como este” Deus pode ter colocado você onde está?",
+ "Use sua posição — trabalho, família, igreja — para defender alguém vulnerável nesta semana.",
+ "Esdras · Daniel · Provérbios 16"],
+["Jó","Jó",42,"sabedoria","Cenário patriarcal; data de escrita debatida","Sofrimento e soberania de Deus",
+ "Um homem justo perde tudo e debate com amigos que tentam explicar seu sofrimento com fórmulas simples; no fim, Deus fala e Jó se aquieta diante do mistério.",
+ "Nem todo sofrimento é castigo; Deus é soberano e presente mesmo quando não explica o porquê.",
+ "Você consegue confiar em Deus quando não entende o que está acontecendo?",
+ "Em vez de dar respostas prontas, sente-se ao lado de alguém que sofre e ore com essa pessoa.",
+ "Salmos 73 · Isaías 40 · Tiago 5"],
+["Salmos","Sl",150,"poesia","Poemas de vários séculos de Israel","A oração cantada do povo de Deus",
+ "Coletânea de cânticos de louvor, lamento, confiança, arrependimento e esperança, muitos ligados a Davi, usados na adoração de Israel e da igreja até hoje.",
+ "Deus recebe a oração honesta: alegria, dor, medo e gratidão podem ser levados a ele em palavras cantadas.",
+ "Qual emoção você ainda não levou a Deus em oração, com honestidade?",
+ "Ore um salmo em voz alta hoje, fazendo das palavras dele as suas.",
+ "2 Samuel · Isaías 40 · Colossenses 3"],
+["Provérbios","Pv",31,"sabedoria","Corte de Salomão e mestres de Israel","Sabedoria para a vida diária",
+ "Ditos curtos e práticos sobre palavras, trabalho, dinheiro, família, amizades e caráter, reunidos em grande parte sob o nome de Salomão.",
+ "O temor do Senhor é o princípio da sabedoria: viver bem começa por reverenciar a Deus nas escolhas pequenas.",
+ "Que decisão prática de hoje pede sabedoria antes de pressa?",
+ "Antes de responder ou decidir algo importante, pare, ore e peça conselho a alguém sábio.",
+ "Eclesiastes · Tiago 3 · Salmos 1"],
+["Eclesiastes","Ec",12,"sabedoria","Reflexão atribuída ao “Pregador”","O sentido da vida debaixo do sol",
+ "Uma investigação honesta sobre trabalho, prazer, riqueza e morte: tudo é “vaidade” quando Deus sai do centro da conta.",
+ "Sem Deus, até as conquistas perdem o sentido; com ele, a vida simples pode ser recebida como dom.",
+ "O que você tem perseguido como se fosse dar sentido à vida — e não deu?",
+ "Receba hoje um dom simples de Deus com gratidão, sem tentar transformar tudo em desempenho.",
+ "Provérbios · Salmos 90 · Lucas 12"],
+["Cantares","Ct",8,"poesia","Poema de amor de Israel","Amor, desejo e aliança",
+ "Poema lírico que celebra o amor entre homem e mulher, com linguagem rica em imagens da natureza; também foi lido, ao longo da história, como figura do amor de Deus pelo seu povo.",
+ "O amor conjugal é dom bom de Deus, para ser celebrado com fidelidade e exclusividade.",
+ "Como você pode cultivar, com palavras e gestos, o amor e a honra dentro da sua casa?",
+ "Expresse hoje, de forma concreta, gratidão e carinho por quem caminha ao seu lado.",
+ "Gênesis 2 · Provérbios 5 · Efésios 5"],
+["Isaías","Is",66,"profecia","Judá, do século VIII a.C. ao exílio","Juízo e consolo; o Servo sofredor",
+ "Profeta que anuncia juízo sobre a idolatria e a injustiça, mas também consolo, restauração e a vinda de um Servo que sofreria pelo povo. A composição do livro é debatida entre estudiosos.",
+ "Deus é santo e justo, mas prepara salvação: o Servo traria cura e nova criação para Israel e para as nações.",
+ "Que área da sua vida precisa ouvir, ao mesmo tempo, o juízo e o consolo de Deus?",
+ "Leia um capítulo devagar e responda com arrependimento e esperança, não só com informação.",
+ "Jeremias · Mateus · Romanos 10"],
+["Jeremias","Jr",52,"profecia","Últimos anos de Judá e queda de Jerusalém","O profeta que chorou pelo povo",
+ "Jeremias anuncia por décadas a queda de Jerusalém, sofre rejeição e prisão, e também promete uma nova aliança escrita no coração.",
+ "Deus disciplina o povo que ama e promete uma aliança nova, com perdão e coração transformado.",
+ "Você tem ouvido a Palavra de Deus mesmo quando ela confronta o que você quer ouvir?",
+ "Aceite hoje uma correção de Deus e ajuste uma atitude antes que ela vire consequência maior.",
+ "Lamentações · Ezequiel · Hebreus 8"],
+["Lamentações","Lm",5,"poesia","Logo após a destruição de Jerusalém (586 a.C.)","Luto com esperança",
+ "Cinco poemas de luto sobre a cidade destruída; no centro do livro, em meio às ruínas, o poeta declara que as misericórdias do Senhor não têm fim.",
+ "É possível lamentar com honestidade e, ao mesmo tempo, agarrar-se à fidelidade de Deus.",
+ "Que luto você precisa apresentar a Deus sem maquiagem e sem desespero?",
+ "Escreva uma oração honesta sobre uma dor e termine declarando uma verdade sobre Deus.",
+ "Jeremias · Salmos 13 · Romanos 8"],
+["Ezequiel","Ez",48,"profecia","Exílio na Babilônia","Glória que sai e que volta",
+ "Sacerdote e profeta entre os exilados: visões da glória de Deus deixando o templo, juízo sobre as nações e promessa de coração novo e templo restaurado.",
+ "Deus não abandona o povo no exílio; ele promete tirar o coração de pedra e dar um coração de carne.",
+ "Que parte do seu coração ainda está dura para a voz de Deus?",
+ "Peça a Deus, em oração específica, um coração sensível numa área em que você se endureceu.",
+ "Jeremias · Daniel · João 10"],
+["Daniel","Dn",12,"profecia","Corte da Babilônia e da Pérsia","Fidelidade sob pressão",
+ "Jovens judeus fiéis numa corte pagã, sonhos de impérios que passam e visões do Reino eterno de Deus. A datação do livro é debatida; a mensagem de fidelidade é clara.",
+ "Os impérios humanos passam; o Reino de Deus permanece — e vale a pena ser fiel mesmo sob pressão.",
+ "Onde a pressão do ambiente tem tentado dobrar a sua fidelidade?",
+ "Mantenha hoje uma convicção cristã com respeito e firmeza, mesmo que custe aprovação.",
+ "Ester · Apocalipse · Mateus 24"],
+["Oseias","Os",14,"profecia","Reino do Norte, século VIII a.C.","Amor que não desiste",
+ "Deus manda Oseias casar-se com uma mulher infiel para retratar o amor dele por Israel, que trocou o Senhor por ídolos.",
+ "Deus ama com fidelidade dolorosa e chama o povo infiel de volta, com promessa de cura e restauração.",
+ "Que “amantes” — coisas que ocupam o lugar de Deus — você precisa abandonar?",
+ "Rompa hoje com um hábito que tem afastado você de Deus e volte em oração.",
+ "Isaías · Romanos 9 · 1 João 4"],
+["Joel","Jl",3,"profecia","Data debatida; Judá e Jerusalém","Arrependimento e o Espírito derramado",
+ "Uma praga de gafanhotos vira chamado ao arrependimento coletivo e à promessa de que Deus derramaria o seu Espírito sobre todos.",
+ "O juízo chama ao arrependimento, e Deus promete restauração e o Espírito para todo o seu povo.",
+ "O que a sua comunidade precisa confessar e mudar diante de Deus?",
+ "Participe de um momento de oração e arrependimento com a sua igreja ou família.",
+ "Atos 2 · Amós · Zacarias 12"],
+["Amós","Am",9,"profecia","Reino do Norte, século VIII a.C.","Justiça que corre como rio",
+ "Um pastor do sul denuncia a religiosidade vazia e a opressão dos pobres no reino do norte, em época de prosperidade.",
+ "Deus rejeita culto sem justiça: adoração verdadeira aparece no trato com os mais fracos.",
+ "A sua fé tem produzido justiça prática ou só rituais?",
+ "Faça justiça concreta por alguém: pague o que deve, defenda quem é explorado, partilhe com quem precisa.",
+ "Miqueias · Isaías 58 · Tiago 2"],
+["Obadias","Ob",1,"profecia","Data debatida; contra Edom","Orgulho que cai",
+ "O menor livro do Antigo Testamento anuncia juízo sobre Edom, que se alegrou com a queda de Judá e saqueou os fugitivos.",
+ "Deus julga o orgulho e a violência contra o irmão; ninguém se alegra impunemente com a queda do outro.",
+ "Você já se alegrou, em segredo, com a queda de alguém?",
+ "Abençoe hoje, em oração e atitude, alguém com quem você tem rivalidade.",
+ "Jeremias 49 · Ezequiel 35 · Romanos 12"],
+["Jonas","Jn",4,"narrativa","Profeta enviado a Nínive, Assíria","Misericórdia para os de fora",
+ "Jonas foge da missão, é engolido por um grande peixe e, relutante, prega a Nínive — que se arrepende, para desgosto do profeta.",
+ "A misericórdia de Deus alcança até os inimigos; o problema, muitas vezes, é o coração de quem anuncia.",
+ "Para quem você tem negado, no coração, a misericórdia que Deus já lhe deu?",
+ "Ore por uma pessoa ou grupo que você considera “de fora” e dê um passo de aproximação.",
+ "Naum · Mateus 12 · Lucas 15"],
+["Miqueias","Mq",7,"profecia","Judá, século VIII a.C.","Praticar a justiça, amar a misericórdia",
+ "Contemporâneo de Isaías, Miqueias denuncia líderes corruptos e anuncia o nascimento do governante em Belém e um remanescente restaurado.",
+ "Deus resume o que pede: praticar a justiça, amar a misericórdia e andar humildemente com ele.",
+ "Qual dessas três práticas está mais fraca na sua vida hoje?",
+ "Escolha uma delas e transforme em atitude concreta ainda hoje.",
+ "Isaías · Amós · Mateus 2"],
+["Naum","Na",3,"profecia","Queda de Nínive (612 a.C.)","Deus julga a violência",
+ "Anúncio da queda de Nínive, capital assíria famosa pela crueldade — a mesma cidade que, no tempo de Jonas, havia se arrependido.",
+ "Deus é paciente, mas não é indiferente à violência persistente; o mal não terá a última palavra.",
+ "Você confia que Deus fará justiça, ou tenta fazer justiça com as próprias mãos?",
+ "Entregue a Deus uma injustiça sofrida e recuse a vingança, sem deixar de buscar o que é justo.",
+ "Jonas · Sofonias · Salmos 94"],
+["Habacuque","Hc",3,"profecia","Judá, antes da invasão babilônica","Fé quando Deus parece demorar",
+ "O profeta questiona Deus diante da violência e da aparente demora da justiça; a resposta vem: “o justo viverá pela fé”.",
+ "É possível questionar com reverência e terminar adorando, confiando mesmo sem ver a solução.",
+ "Você consegue adorar a Deus antes de a resposta chegar?",
+ "Declare hoje, em oração, confiança em Deus sobre uma situação ainda sem solução.",
+ "Romanos 1 · Hebreus 10 · Salmos 73"],
+["Sofonias","Sf",3,"profecia","Judá, reinado de Josias","O dia do Senhor e um remanescente humilde",
+ "Anuncia o “dia do Senhor” como juízo sobre Judá e as nações, e termina com Deus se alegrando sobre um povo humilde e restaurado.",
+ "O juízo de Deus purifica para restaurar; ele se alegra sobre o seu povo com cânticos.",
+ "O que Deus precisaria purificar em você para restaurar a sua alegria?",
+ "Busque a Deus com humildade hoje, confessando e recebendo o perdão dele.",
+ "Joel · Zacarias · Apocalipse 21"],
+["Ageu","Ag",2,"profecia","Retorno do exílio (520 a.C.)","Reconstruir a casa de Deus",
+ "Mensagens curtas e diretas aos que voltaram do exílio: eles cuidavam das próprias casas enquanto o templo continuava em ruínas.",
+ "Colocar Deus em primeiro lugar reorganiza a vida; a obra dele não pode ficar sempre para depois.",
+ "O que você tem adiado na obra de Deus enquanto cuida só das suas coisas?",
+ "Reserve tempo e recurso, nesta semana, para uma obra de Deus que você vem adiando.",
+ "Zacarias · Esdras · Mateus 6"],
+["Zacarias","Zc",14,"profecia","Retorno do exílio e além","Visões de restauração e do Rei humilde",
+ "Visões noturnas de encorajamento aos reconstrutores do templo e profecias sobre o Rei humilde que viria montado num jumentinho.",
+ "Deus restaura o seu povo e prepara a vinda de um Rei justo, humilde e pacificador.",
+ "Você reconhece o Rei humilde de Deus ou espera apenas um Deus de força e espetáculo?",
+ "Sirva hoje de forma simples e escondida, no espírito do Rei humilde.",
+ "Ageu · Mateus 21 · Apocalipse 19"],
+["Malaquias","Ml",4,"profecia","Judá pós-exílio, século V a.C.","Culto morno e promessa do mensageiro",
+ "Último profeta do Antigo Testamento: confronta sacerdotes e povo por culto descuidado, infidelidade e dízimos retidos, e anuncia o mensageiro que prepararia o caminho.",
+ "Deus merece o melhor, não as sobras; e ele prepara a vinda do Senhor ao seu templo.",
+ "Você tem oferecido a Deus o melhor ou apenas o que sobra?",
+ "Entregue a Deus, nesta semana, o primeiro lugar no seu tempo e nos seus recursos.",
+ "Ageu · Mateus 3 · Lucas 1"],
+
+["Mateus","Mt",28,"evangelho","Judeia e Galileia, século I","Jesus, o Rei prometido",
+ "Escrito com forte ligação ao Antigo Testamento, apresenta Jesus como o Messias prometido, filho de Davi e de Abraão, e reúne grandes blocos de ensino, como o Sermão do Monte.",
+ "Jesus é o Rei prometido que cumpre as Escrituras e chama discípulos a viver o Reino com justiça e misericórdia.",
+ "O ensino de Jesus tem mudado suas atitudes ou só aumentado seu conhecimento?",
+ "Pratique hoje um ensino do Sermão do Monte: perdoe, reconcilie-se ou sirva em segredo.",
+ "Isaías · Marcos · Romanos"],
+["Marcos","Mc",16,"evangelho","Galileia e caminho para Jerusalém","Jesus, o Servo que age",
+ "O Evangelho mais curto e direto: Jesus em ação constante, curando, libertando e caminhando decidido para a cruz.",
+ "O Filho de Deus veio para servir e dar a vida em resgate de muitos; seguir Jesus é tomar a cruz.",
+ "Você segue Jesus pelo que ele pode dar ou por quem ele é?",
+ "Sirva hoje alguém sem ser visto e sem esperar reconhecimento.",
+ "Mateus · Isaías 53 · Filipenses 2"],
+["Lucas","Lc",24,"evangelho","Da Galileia a Jerusalém; autor também de Atos","Jesus, Salvador de todos",
+ "Relato cuidadoso e ordenado, com atenção especial aos pobres, às mulheres, aos estrangeiros e aos perdidos que Jesus veio buscar.",
+ "Jesus veio buscar e salvar o perdido; a salvação de Deus alcança quem a sociedade descarta.",
+ "Quem são os “perdidos” perto de você que Jesus colocaria à mesa?",
+ "Aproxime-se hoje de alguém esquecido, com tempo, escuta e generosidade.",
+ "Atos · Isaías 61 · Salmos 146"],
+["João","Jo",21,"evangelho","Ministério de Jesus, com foco em Jerusalém","Jesus, o Filho de Deus",
+ "Evangelho mais reflexivo, organizado em sinais e discursos: Jesus é a Palavra que se fez carne, a luz do mundo, o bom pastor.",
+ "Crer em Jesus, o Filho de Deus, é receber vida eterna e permanecer nele como ramo na videira.",
+ "Você conhece Jesus de ouvir falar ou tem permanecido nele no dia a dia?",
+ "Separe um tempo de permanência: leia um capítulo devagar e ore a partir dele.",
+ "Gênesis 1 · 1 João · Apocalipse"],
+["Atos","At",28,"história","De Jerusalém a Roma, século I","O Espírito e a igreja em missão",
+ "Lucas continua a história: o Espírito Santo desce, a igreja nasce em Jerusalém e o evangelho avança, por meio de Pedro e Paulo, até Roma.",
+ "O Espírito capacita testemunhas comuns a levar o evangelho a todas as nações, mesmo sob perseguição.",
+ "Onde Deus tem colocado você como testemunha — casa, trabalho, bairro?",
+ "Compartilhe hoje, com naturalidade e respeito, algo do que Deus tem feito na sua vida.",
+ "Lucas · Joel 2 · Romanos"],
+["Romanos","Rm",16,"carta","Carta de Paulo à igreja de Roma","Justiça de Deus pela fé",
+ "A exposição mais completa de Paulo sobre o evangelho: pecado de todos, justificação pela fé, vida no Espírito e vida prática transformada.",
+ "Todos pecaram e são justificados gratuitamente pela fé em Cristo; a graça produz uma vida nova e santa.",
+ "Você tenta merecer o favor de Deus ou descansa na graça dele?",
+ "Receba hoje a graça sem negociar: confesse, creia e viva a partir do perdão.",
+ "Gênesis 15 · Habacuque · Gálatas"],
+["1 Coríntios","1Co",16,"carta","Igreja de Corinto, cidade portuária grega","Uma igreja com dons e problemas",
+ "Paulo responde a divisões, imoralidade, disputas e confusão sobre dons espirituais numa igreja talentosa e bagunçada; no centro, o capítulo do amor.",
+ "Os dons só edificam quando governados pelo amor e pela ordem; a igreja é um corpo, não uma competição.",
+ "Seus dons têm edificado os outros ou apenas chamado atenção para você?",
+ "Use hoje um dom seu para servir alguém de forma prática e discreta.",
+ "2 Coríntios · Romanos 12 · Salmos 133"],
+["2 Coríntios","2Co",13,"carta","Relação tensa de Paulo com Corinto","Força na fraqueza",
+ "Carta pessoal e intensa: Paulo defende seu ministério, fala do sofrimento apostólico e da generosidade, e declara que o poder de Deus se aperfeiçoa na fraqueza.",
+ "Deus consola os aflitos e usa vasos de barro; a graça dele basta na fraqueza.",
+ "Que fraqueza você tem escondido em vez de entregar à graça de Deus?",
+ "Ore entregando essa fraqueza a Deus e peça força para o passo de hoje.",
+ "1 Coríntios · Isaías 40 · Filipenses"],
+["Gálatas","Gl",6,"carta","Igrejas da Galácia, Ásia Menor","Liberdade em Cristo",
+ "Paulo combate o ensino de que era preciso acrescentar a Lei à fé em Cristo e defende a liberdade do evangelho e o fruto do Espírito.",
+ "Somos justificados pela fé, não por obras da Lei; a liberdade cristã se expressa em amor que serve.",
+ "Você vive tentando provar valor para Deus e para os outros?",
+ "Descanse hoje na obra de Cristo e sirva alguém por amor, não por obrigação de provar algo.",
+ "Romanos · Atos 15 · Gênesis 15"],
+["Efésios","Ef",6,"carta","Igreja de Éfeso e região","A igreja, corpo de Cristo",
+ "Carta de visão ampla: bênçãos em Cristo, unidade entre judeus e gentios, vida nova em casa e na igreja e a armadura de Deus.",
+ "Em Cristo, Deus forma um só povo; quem recebeu graça vive de modo digno do chamado, em unidade e santidade.",
+ "Sua vida tem sido “digna do chamado” nas relações mais próximas?",
+ "Promova hoje unidade: peça perdão, perdoe ou aproxime quem está distante.",
+ "Colossenses · Atos 19 · Salmos 68"],
+["Filipenses","Fp",4,"carta","Paulo preso escreve a Filipos","Alegria em qualquer circunstância",
+ "Carta calorosa de agradecimento e encorajamento, escrita da prisão: alegria, humildade de Cristo, contentamento e paz que guarda o coração.",
+ "A alegria cristã não depende das circunstâncias; Cristo é suficiente e a paz de Deus guarda a mente.",
+ "O que tem roubado sua alegria e sua paz nesta fase?",
+ "Agradeça a Deus por três coisas concretas e entregue a ele, em oração, a sua ansiedade.",
+ "Atos 16 · Colossenses · Salmos 16"],
+["Colossenses","Cl",4,"carta","Igreja de Colossos, Ásia Menor","Cristo acima de tudo",
+ "Paulo afirma a supremacia e a suficiência de Cristo contra ensinos que acrescentavam regras e especulações ao evangelho.",
+ "Cristo é a imagem do Deus invisível e nele habita toda a plenitude; não falta nada em Cristo.",
+ "Que “acréscimo” você tem buscado além de Cristo para se sentir seguro?",
+ "Volte hoje ao essencial: ore, leia a Palavra e descanse na suficiência de Cristo.",
+ "Efésios · Filemom · Hebreus 1"],
+["1 Tessalonicenses","1Ts",5,"carta","Jovem igreja sob perseguição","Esperança na volta de Cristo",
+ "Paulo encoraja uma igreja nova e perseguida a viver em santidade, amor e esperança, aguardando a volta do Senhor.",
+ "Quem espera Cristo vive acordado: fé operante, amor laborioso e esperança perseverante.",
+ "A esperança da volta de Cristo muda suas escolhas de hoje?",
+ "Encoraje hoje um irmão desanimado com uma palavra e uma atitude prática.",
+ "2 Tessalonicenses · Atos 17 · Mateus 24"],
+["2 Tessalonicenses","2Ts",3,"carta","Mesma igreja, novas confusões","Trabalhar e esperar com equilíbrio",
+ "Paulo corrige confusões sobre o dia do Senhor e a ociosidade de alguns que pararam de trabalhar esperando o fim.",
+ "Esperar Cristo não é cruzar os braços: é perseverar no bem, com responsabilidade e firmeza.",
+ "Você tem usado a fé como desculpa para adiar responsabilidades?",
+ "Faça hoje, com capricho, o trabalho que está diante de você, como para o Senhor.",
+ "1 Tessalonicenses · Daniel · Provérbios 6"],
+["1 Timóteo","1Tm",6,"carta","Paulo orienta Timóteo em Éfeso","Ordem e piedade na igreja",
+ "Instruções sobre ensino saudável, oração, liderança, cuidado com viúvas e o perigo do amor ao dinheiro.",
+ "A piedade com contentamento é grande ganho; a igreja deve guardar a fé e cuidar das pessoas.",
+ "O dinheiro tem sido servo ou senhor na sua vida?",
+ "Pratique hoje contentamento e generosidade com um valor ou bem concreto.",
+ "2 Timóteo · Tito · Provérbios 30"],
+["2 Timóteo","2Tm",4,"carta","Última carta de Paulo, da prisão","Guardar a fé até o fim",
+ "Despedida de Paulo: ele exorta Timóteo a pregar a Palavra, suportar sofrimento e guardar o bom depósito da fé.",
+ "A Palavra de Deus é inspirada e equipa para toda boa obra; vale perseverar até o fim.",
+ "Você está guardando a fé ou negociando-a aos poucos?",
+ "Reafirme hoje um compromisso com Deus e dê um passo de fidelidade, mesmo custoso.",
+ "1 Timóteo · Atos 20 · Salmos 71"],
+["Tito","Tt",3,"carta","Paulo orienta Tito em Creta","Boas obras que adornam a doutrina",
+ "Organização de igrejas novas, caráter dos líderes e vida cristã prática numa cultura de má reputação.",
+ "A graça de Deus ensina a viver com sobriedade, justiça e piedade, zelosos de boas obras.",
+ "Sua conduta confirma ou contradiz a fé que você professa?",
+ "Faça hoje uma boa obra simples que torne o evangelho visível a alguém.",
+ "1 Timóteo · Efésios 2 · Miqueias 6"],
+["Filemom","Fm",1,"carta","Carta pessoal de Paulo","Perdão que restaura relações",
+ "Paulo intercede por Onésimo, escravo fugitivo convertido, pedindo que Filemom o receba não como escravo, mas como irmão amado.",
+ "O evangelho transforma relações: em Cristo, o ofensor pode ser recebido como irmão.",
+ "Quem você precisa receber de volta como irmão, e não apenas tolerar?",
+ "Dê hoje um passo de reconciliação: uma mensagem, um pedido de perdão, um gesto de acolhida.",
+ "Colossenses · Lucas 15 · Romanos 12"],
+["Hebreus","Hb",13,"carta","Cristãos tentados a voltar atrás; autoria debatida","Jesus, maior que tudo",
+ "Sermão-carta que mostra Jesus superior aos anjos, a Moisés, ao sacerdócio e aos sacrifícios antigos, chamando à perseverança na fé.",
+ "Jesus é o sumo sacerdote perfeito e a aliança nova é superior; por isso, não desista.",
+ "Em que área você está tentado a desistir da fé ou a voltar atrás?",
+ "Olhe para Jesus hoje: leia um capítulo, ore e renove sua perseverança com um passo prático.",
+ "Levítico · Salmos 110 · Jeremias 31"],
+["Tiago","Tg",5,"carta","Cristãos judeus dispersos","Fé que se mostra em obras",
+ "Carta prática e direta sobre provações, língua, favoritismo, paciência e oração — fé viva aparece em atitudes.",
+ "A fé sem obras é morta; quem ouve a Palavra deve praticá-la, especialmente cuidando dos necessitados.",
+ "Que obra concreta a sua fé está pedindo de você nesta semana?",
+ "Transforme hoje uma intenção boa em ação: visite, ajude, ore por alguém.",
+ "Provérbios · Mateus 5–7 · Amós"],
+["1 Pedro","1Pe",5,"carta","Cristãos perseguidos na Ásia Menor","Esperança viva no sofrimento",
+ "Pedro encoraja cristãos que sofrem por causa da fé a viver em santidade, humildade e esperança na herança eterna.",
+ "Deus regenerou seu povo para uma esperança viva; o sofrimento presente não apaga a glória futura.",
+ "Como você tem reagido ao sofrimento: com amargura ou com esperança?",
+ "Entregue hoje suas ansiedades a Deus, porque ele tem cuidado de você, e encoraje outro sofredor.",
+ "Isaías 53 · Salmos 34 · Romanos 8"],
+["2 Pedro","2Pe",3,"carta","Alerta contra falsos mestres","Crescer na graça até o fim",
+ "Pedro alerta contra mestres que negam a volta de Cristo e exorta a crescer na graça e no conhecimento do Senhor.",
+ "Deus é paciente e quer que todos se arrependam; enquanto esperamos, vivamos em santidade.",
+ "Você tem crescido na graça ou apenas acumulado informação?",
+ "Escolha um hábito de crescimento — leitura, oração, comunhão — e pratique-o hoje.",
+ "Judas · 1 Pedro · Salmos 90"],
+["1 João","1Jo",5,"carta","Comunidades abaladas por falsos ensinos","Deus é luz e é amor",
+ "João reafirma quem é Jesus e como reconhecer a vida verdadeira: andar na luz, guardar os mandamentos e amar os irmãos.",
+ "Quem nasceu de Deus ama; o amor é a prova visível da fé verdadeira.",
+ "Seu amor pelos irmãos confirma a fé que você declara?",
+ "Demonstre hoje amor prático a um irmão: tempo, ajuda ou perdão.",
+ "João · Gênesis 1 · Salmos 36"],
+["2 João","2Jo",1,"carta","Carta breve a uma comunidade","Verdade e amor juntos",
+ "Bilhete pastoral que une verdade e amor e alerta para não acolher ensino que nega Cristo.",
+ "Amor sem verdade vira cumplicidade; verdade sem amor vira dureza — Deus pede os dois.",
+ "Você tem equilibrado verdade e amor nas suas conversas difíceis?",
+ "Fale hoje a verdade com amor a alguém, sem dureza e sem omissão.",
+ "1 João · 3 João · Efésios 4"],
+["3 João","3Jo",1,"carta","Carta a Gaio, amigo e apoiador","Hospitalidade que sustenta a missão",
+ "João elogia Gaio por acolher missionários, critica Diótrefes, que queria mandar na igreja, e recomenda Demétrio.",
+ "Acolher quem serve ao evangelho é participar da obra da verdade; orgulho de liderança adoece a igreja.",
+ "Você tem usado sua casa e seus recursos para acolher e apoiar pessoas?",
+ "Abra hoje sua mesa, seu tempo ou seu bolso para apoiar alguém que serve a Deus.",
+ "2 João · Filemom · Hebreus 13"],
+["Judas","Jd",1,"carta","Alerta urgente às igrejas","Batalhar pela fé",
+ "Carta curta e forte contra pessoas que transformavam a graça em libertinagem, terminando numa bela doxologia a Deus que guarda os seus.",
+ "A graça não é licença para pecar; Deus é poderoso para guardar você de tropeçar.",
+ "Você tem usado a graça como desculpa para algum pecado tolerado?",
+ "Abandone hoje uma concessão que você sabe que não combina com a fé.",
+ "2 Pedro · Números · Salmos 121"],
+["Apocalipse","Ap",22,"apocaliptico","Igrejas da Ásia sob pressão do Império Romano","O Cordeiro vence; nova criação",
+ "Visões simbólicas dadas a João para encorajar igrejas perseguidas: o Cordeiro reina, o mal é julgado e Deus faz novas todas as coisas. Interpretações dos detalhes variam entre cristãos fiéis.",
+ "Jesus, o Cordeiro, vence; a história termina em nova criação, sem morte, dor ou lágrimas.",
+ "Sua esperança está no Cordeiro ou nas circunstâncias do momento?",
+ "Adore hoje a Deus declarando quem ele é, e viva um gesto de esperança e fidelidade.",
+ "Daniel · Ezequiel · Isaías 65"]
+];
+
+/* Ordem cronológica aproximada, por livro (ver ressalvas na aba Planos). */
+var CHRONO = ["Gênesis","Jó","Êxodo","Levítico","Números","Deuteronômio","Josué","Juízes","Rute",
+"1 Samuel","Salmos","2 Samuel","1 Reis","Provérbios","Eclesiastes","Cantares","2 Reis",
+"Obadias","Joel","Jonas","Amós","Oseias","Isaías","Miqueias","Naum","Sofonias","Habacuque",
+"Jeremias","Lamentações","Ezequiel","Daniel","Esdras","Ageu","Zacarias","Ester","Neemias",
+"Malaquias","1 Crônicas","2 Crônicas",
+"Mateus","Marcos","Lucas","João","Atos","Tiago","Gálatas","1 Tessalonicenses","2 Tessalonicenses",
+"1 Coríntios","2 Coríntios","Romanos","Colossenses","Efésios","Filemom","Filipenses",
+"1 Timóteo","Tito","2 Timóteo","1 Pedro","2 Pedro","Hebreus","Judas","1 João","2 João","3 João",
+"Apocalipse"];
+
+var GENRE_TIP = {
+  narrativa:"Leia como história verdadeira de pessoas reais: observe escolhas e consequências e pergunte primeiro o que o texto revela sobre Deus, antes de tirar lições rápidas para você.",
+  lei:"Leia como a aliança de um povo já resgatado, não como escada para merecer Deus. Distinga o princípio permanente da forma cultural da época e veja como Jesus cumpre a Lei.",
+  poesia:"Leia em voz alta e devagar. Poesia trabalha com imagens e emoções; nem toda frase é uma promessa direta — muitas são oração, lamento ou louvor que você pode fazer seus.",
+  sabedoria:"Sabedoria bíblica descreve como a vida geralmente funciona sob o governo de Deus; provérbios são princípios, não garantias mecânicas para cada caso.",
+  profecia:"Identifique quem ouve, qual pecado é denunciado e qual é o chamado de Deus, antes de aplicar a você. Profecia é, antes de tudo, Deus falando ao seu povo na história.",
+  evangelho:"Observe Jesus de perto: o que ele diz, o que faz, quem acolhe e quem confronta. Pergunte o que a cena revela sobre o Reino de Deus.",
+  historia:"Observe como Deus conduz a história do seu povo ao longo do tempo e como a memória do passado sustenta a fé no presente.",
+  carta:"Identifique autor, destinatários e o problema tratado. Leia o argumento inteiro, sem arrancar frases do contexto, e só então aplique à sua realidade.",
+  apocaliptico:"Os símbolos apontam para uma certeza: o Cordeiro vence. Evite transformar cada imagem em manchete do noticiário e concentre-se no chamado à fidelidade e à esperança."
+};
+
+/* ---------- estado (salvo neste navegador) ---------- */
+var LS_KEY = "biblia-em-seu-contexto-2027.v1";
+var storageOK = true;
+var memFallback = null;
+function loadState(){
+  try{
+    var raw = window.localStorage.getItem(LS_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){ storageOK = false; }
+  if(memFallback) return memFallback;
+  return null;
+}
+function saveState(){
+  try{ window.localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  catch(e){ storageOK = false; memFallback = state; }
+}
+var state = loadState() || {};
+state.method = state.method || "canonico";
+state.duration = state.duration || 365;
+state.startDate = state.startDate || "2027-01-01";
+state.plans = state.plans || {};   /* por plano: {done:{dia:true}, notes:{dia:texto}, lastDay:n, week:n} */
+function planKey(){ return state.method + "-" + state.duration; }
+function planState(){
+  var k = planKey();
+  if(!state.plans[k]) state.plans[k] = {done:{}, notes:{}, lastDay:1, week:1};
+  return state.plans[k];
+}
+
+/* ---------- construção dos planos ---------- */
+var bookByName = {};
+BOOKS.forEach(function(b,i){ bookByName[b[0]] = i; });
+var TOTAL_CHAPTERS = BOOKS.reduce(function(s,b){ return s + b[2]; }, 0);
+
+function sequence(method){
+  var order = (method === "cronologico")
+    ? CHRONO.map(function(n){ return bookByName[n]; })
+    : BOOKS.map(function(_,i){ return i; });
+  var seq = [];
+  order.forEach(function(bi){
+    for(var c=1;c<=BOOKS[bi][2];c++) seq.push({b:bi,c:c});
+  });
+  return seq;
+}
+var planCache = {};
+function buildPlan(method,duration){
+  var key = method + "-" + duration;
+  if(planCache[key]) return planCache[key];
+  var seq = sequence(method), days = [];
+  for(var d=1; d<=duration; d++){
+    var from = Math.round((d-1)*TOTAL_CHAPTERS/duration);
+    var to = Math.round(d*TOTAL_CHAPTERS/duration);
+    var items = [], cur = null;
+    for(var i=from;i<to;i++){
+      var s = seq[i];
+      if(cur && cur.b === s.b && cur.to === s.c-1){ cur.to = s.c; }
+      else { cur = {b:s.b, from:s.c, to:s.c}; items.push(cur); }
+    }
+    days.push({day:d, items:items, chapters:to-from});
+  }
+  planCache[key] = days;
+  return days;
+}
+function itemLabel(it){
+  var name = BOOKS[it.b][0];
+  return it.from === it.to ? name + " " + it.from : name + " " + it.from + "–" + it.to;
+}
+function dayLabel(day){ return day.items.map(itemLabel).join("  ·  "); }
+function dayBooks(day){
+  var seen = {}, out = [];
+  day.items.forEach(function(it){ if(!seen[it.b]){ seen[it.b]=1; out.push(it.b); } });
+  return out;
+}
+function coverage(method,duration){
+  var seen = {}, books = {}, n = 0;
+  buildPlan(method,duration).forEach(function(day){
+    day.items.forEach(function(it){
+      books[it.b] = 1;
+      for(var c=it.from;c<=it.to;c++){ var k = it.b+":"+c; if(!seen[k]){ seen[k]=1; n++; } }
+    });
+  });
+  return {chapters:n, books:Object.keys(books).length};
+}
+
+/* ---------- datas ---------- */
+function parseDate(s){ var p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+function fmtDateInput(d){
+  var m = String(d.getMonth()+1).padStart(2,"0"), day = String(d.getDate()).padStart(2,"0");
+  return d.getFullYear()+"-"+m+"-"+day;
+}
+function dateOfDay(day){
+  var d = parseDate(state.startDate);
+  d.setDate(d.getDate() + day - 1);
+  return d;
+}
+function fmtLong(d){
+  return new Intl.DateTimeFormat("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d);
+}
+function fmtShort(d){
+  return new Intl.DateTimeFormat("pt-BR",{day:"numeric",month:"short",year:"numeric"}).format(d);
+}
+function todayIndex(){
+  var now = new Date(); now.setHours(0,0,0,0);
+  var start = parseDate(state.startDate);
+  return Math.floor((now - start)/86400000) + 1;
+}
+
+/* ---------- progresso ---------- */
+function doneCount(){ return Object.keys(planState().done).length; }
+function chaptersDone(){
+  var plan = buildPlan(state.method,state.duration), done = planState().done, n = 0;
+  plan.forEach(function(d){ if(done[d.day]) n += d.chapters; });
+  return n;
+}
+function firstIncomplete(){
+  var done = planState().done;
+  for(var d=1; d<=state.duration; d++) if(!done[d]) return d;
+  return state.duration;
+}
+function currentStreak(){
+  var done = planState().done, end = firstIncomplete()-1, n = 0;
+  while(end >= 1 && done[end]){ n++; end--; }
+  return n;
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function methodName(){ return state.method === "cronologico" ? "Cronológico" : "Canônico"; }
+
+/* ---------- navegação entre abas ---------- */
+var currentView = "inicio";
+function showView(name){
+  currentView = name;
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.setAttribute("aria-selected", t.dataset.view === name ? "true" : "false");
+  });
+  document.querySelectorAll(".view").forEach(function(v){
+    v.classList.toggle("active", v.id === "view-"+name);
+  });
+  window.scrollTo({top:0, behavior:"auto"});
+  if(name === "jornada") renderJourney();
+  if(name === "estudos") renderStudies();
+  if(name === "planos") renderPlans();
+  if(name === "inicio") renderHome();
+}
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){ showView(t.dataset.view); });
+});
+
+/* ---------- INÍCIO ---------- */
+var viewDay = null;
+function clampDay(d){ return Math.max(1, Math.min(state.duration, d)); }
+function goDay(d){
+  viewDay = clampDay(d);
+  planState().lastDay = viewDay;
+  saveState();
+  renderHome();
+}
+function renderHome(){
+  var ps = planState();
+  if(viewDay === null) viewDay = clampDay(ps.lastDay || firstIncomplete());
+  var plan = buildPlan(state.method,state.duration);
+  var day = plan[viewDay-1];
+  var done = doneCount(), pct = Math.round(done/state.duration*100);
+  var next = firstIncomplete();
+  var tIdx = todayIndex();
+  var allDone = done >= state.duration;
+
+  /* cartão continuar */
+  var kicker, big, meta, actions = "";
+  if(allDone){
+    kicker = "Jornada concluída";
+    big = "Você leu a Bíblia inteira. 🎉".replace(" 🎉","");
+    meta = "66 livros · 1.189 capítulos · plano " + methodName().toLowerCase() + " de " + state.duration + " dias. Que tal recomeçar pelo outro método?";
+    actions = '<button class="btn" data-act="goto-planos" type="button">Escolher um novo plano</button>';
+  } else if(done === 0 && tIdx < 1){
+    kicker = "Sua jornada começa em " + fmtShort(parseDate(state.startDate));
+    big = "Dia 1 · " + dayLabel(plan[0]);
+    meta = "Plano " + methodName().toLowerCase() + " de " + state.duration + " dias. Você já pode conhecer a primeira leitura ou começar hoje mesmo.";
+    actions = '<button class="btn" data-act="open" data-day="1" type="button">Conhecer o Dia 1</button>' +
+              '<button class="btn alt" data-act="start-today" type="button">Começar hoje</button>';
+  } else {
+    kicker = done === 0 ? "Comece por aqui" : "Continue de onde parou";
+    big = "Dia " + next + " · " + dayLabel(plan[next-1]);
+    meta = done + " de " + state.duration + " dias concluídos (" + pct + "%) · " +
+           chaptersDone() + " de 1.189 capítulos lidos";
+    if(tIdx >= 1 && tIdx <= state.duration && tIdx !== next)
+      meta += " · pelo calendário, hoje é o Dia " + tIdx;
+    actions = '<button class="btn" data-act="open" data-day="' + next + '" type="button">' +
+              (done === 0 ? "Começar a leitura" : "Continuar no Dia " + next) + "</button>";
+    if(tIdx >= 1 && tIdx <= state.duration && tIdx !== next)
+      actions += '<button class="btn alt" data-act="open" data-day="' + tIdx + '" type="button">Ir para o dia de hoje</button>';
+  }
+  document.getElementById("continueCard").innerHTML =
+    '<div><p class="k">' + esc(kicker) + '</p><p class="big">' + esc(big) + '</p>' +
+    '<p class="meta">' + esc(meta) + '</p></div><div class="btnrow">' + actions + "</div>";
+
+  /* leitura do dia em exibição */
+  var isDone = !!ps.done[viewDay];
+  var books = dayBooks(day);
+  var dateTxt = fmtLong(dateOfDay(viewDay));
+  var todayTag = (tIdx === viewDay) ? ' <span class="chip solid">Hoje</span>' : "";
+  var doneTag = isDone ? ' <span class="chip">✓ Concluído</span>' : "";
+
+  var contextHtml = "", centralHtml = "";
+  day.items.forEach(function(it){
+    var b = BOOKS[it.b];
+    var pos;
+    if(it.from === 1 && it.to === b[2]) pos = "Você lê " + b[0] + " por inteiro hoje.";
+    else if(it.from === 1) pos = "Você está começando " + b[0] + " (" + b[2] + " capítulos no total).";
+    else if(it.to === b[2]) pos = "Hoje você conclui " + b[0] + ".";
+    else pos = "Você está no meio de " + b[0] + " — capítulos " + it.from + " a " + it.to + " de " + b[2] + ".";
+    contextHtml += '<p class="booktag">' + esc(b[0]) + " · " + esc(b[4]) + '</p><p>' + esc(b[6]) +
+      ' <span class="small">' + esc(pos) + "</span></p>";
+    centralHtml += '<p class="booktag">' + esc(b[0]) + " — " + esc(b[5]) + '</p><p>' + esc(b[7]) + "</p>";
+  });
+  var genreTips = [];
+  books.forEach(function(bi){
+    var tip = GENRE_TIP[BOOKS[bi][3]];
+    if(tip && genreTips.indexOf(tip) < 0) genreTips.push(tip);
+  });
+  var main = BOOKS[books[0]];
+  var second = books.length > 1 ? BOOKS[books[1]] : null;
+  var reflectHtml = "<p>" + esc(main[8]) + "</p>" +
+    (second ? '<p class="booktag">E ao entrar em ' + esc(second[0]) + '</p><p>' + esc(second[8]) + "</p>" : "");
+  var applyHtml = "<p>" + esc(main[9]) + "</p>" +
+    '<p class="small">Conexões para aprofundar: ' + esc(main[10]) +
+    (second ? " · " + esc(second[0]) + ": " + esc(second[10]) : "") + ".</p>";
+
+  var note = ps.notes[viewDay] || "";
+  document.getElementById("dayArea").innerHTML =
+    '<div class="dayhead"><div>' +
+      '<div class="daynum"><small>Dia</small>' + viewDay + '<span style="font-size:.38em;color:var(--faint)"> / ' + state.duration + "</span></div>" +
+    "</div><div style='flex:1;min-width:240px'>" +
+      '<p class="reading">' + esc(dayLabel(day)) + "</p>" +
+      '<p class="daymeta">' + esc(dateTxt.charAt(0).toUpperCase()+dateTxt.slice(1)) + " · " +
+        day.chapters + (day.chapters === 1 ? " capítulo" : " capítulos") + " · método " +
+        methodName().toLowerCase() + todayTag + doneTag + "</p>" +
+    "</div></div>" +
+    '<div class="progress" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso do plano"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="progress-label"><span>' + done + " de " + state.duration + ' dias concluídos</span><span>' + pct + "% da jornada</span></div>" +
+
+    '<div class="guide">' +
+      "<section><span class='no'>01</span><h3>Contexto da leitura</h3>" + contextHtml + "</section>" +
+      "<section><span class='no'>02</span><h3>Explicação central</h3>" + centralHtml +
+        '<p class="small"><strong>Como ler este tipo de texto:</strong> ' + esc(genreTips.join(" ")) + "</p></section>" +
+      "<section><span class='no'>03</span><h3>Pergunta de reflexão</h3>" + reflectHtml + "</section>" +
+      "<section><span class='no'>04</span><h3>Aplicação prática</h3>" + applyHtml + "</section>" +
+    "</div>" +
+
+    '<div class="notes"><label for="noteBox">Minhas anotações do Dia ' + viewDay + "</label>" +
+      '<span class="small">Privadas: ficam salvas apenas neste navegador, neste aparelho. Ninguém da igreja tem acesso a elas.</span>' +
+      '<textarea id="noteBox" placeholder="O que Deus falou com você nesta leitura? Escreva com suas palavras…">' + esc(note) + "</textarea>" +
+      '<div class="save-state" id="noteState">' + (note ? "Anotação salva neste navegador." : "") + "</div></div>" +
+
+    '<div class="dayactions">' +
+      '<button class="btn" id="prevDay" type="button" ' + (viewDay<=1?"disabled":"") + ">← Dia anterior</button>" +
+      '<button class="btn primary" id="toggleDone" type="button">' +
+        (isDone ? "✓ Leitura concluída — desfazer" : "Marcar leitura como concluída") + "</button>" +
+      '<span class="spacer"></span>' +
+      '<button class="btn" id="nextDay" type="button" ' + (viewDay>=state.duration?"disabled":"") + ">Próximo dia →</button>" +
+    "</div>" +
+    '<div class="jump"><label for="jumpDay" class="small" style="font-weight:700">Ir para o dia</label>' +
+      '<input type="number" id="jumpDay" aria-label="Ir para o dia" min="1" max="' + state.duration + '" value="' + viewDay + '">' +
+      '<button class="btn small-btn" id="jumpBtn" type="button">Abrir</button>' +
+      '<span class="small">Leia o texto na sua Bíblia ou na <a href="https://eBible.org/pdf/porbr2018/porbr2018_a4.pdf" target="_blank" rel="noopener">Bíblia Livre (PDF completo)</a>.</span></div>';
+
+  document.getElementById("prevDay").addEventListener("click", function(){ goDay(viewDay-1); });
+  document.getElementById("nextDay").addEventListener("click", function(){ goDay(viewDay+1); });
+  document.getElementById("jumpBtn").addEventListener("click", function(){
+    var v = parseInt(document.getElementById("jumpDay").value,10);
+    if(!isNaN(v)) goDay(v);
+  });
+  document.getElementById("toggleDone").addEventListener("click", function(){
+    var ps2 = planState();
+    if(ps2.done[viewDay]) delete ps2.done[viewDay]; else ps2.done[viewDay] = true;
+    saveState();
+    renderHome();
+  });
+  var noteBox = document.getElementById("noteBox"), noteTimer = null, noteDay = viewDay;
+  noteBox.addEventListener("input", function(){
+    var stateEl = document.getElementById("noteState");
+    if(stateEl) stateEl.textContent = "Salvando…";
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(function(){
+      var ps3 = planState();
+      if(noteBox.value.trim()) ps3.notes[noteDay] = noteBox.value;
+      else delete ps3.notes[noteDay];
+      saveState();
+      var now = new Date(), el = document.getElementById("noteState");
+      if(el && viewDay === noteDay) el.textContent = storageOK
+        ? "Salvo neste navegador às " + now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + "."
+        : "Este navegador bloqueou o salvamento local; a anotação fica só nesta sessão.";
+    }, 450);
+  });
+  document.querySelectorAll("#continueCard [data-act]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var act = btn.dataset.act;
+      if(act === "open") goDay(parseInt(btn.dataset.day,10));
+      if(act === "goto-planos") showView("planos");
+      if(act === "start-today"){
+        state.startDate = fmtDateInput(new Date());
+        saveState(); viewDay = 1; planState().lastDay = 1; saveState(); renderHome();
+      }
+    });
+  });
+}
+
+/* ---------- PLANOS ---------- */
+function renderPlans(){
+  document.querySelectorAll("#methodChoices .choice").forEach(function(c){
+    c.setAttribute("aria-pressed", c.dataset.method === state.method ? "true" : "false");
+  });
+  document.querySelectorAll("#durationChoices .choice").forEach(function(c){
+    c.setAttribute("aria-pressed", +c.dataset.duration === state.duration ? "true" : "false");
+  });
+  var sd = document.getElementById("startDate");
+  if(sd.value !== state.startDate) sd.value = state.startDate;
+
+  var plan = buildPlan(state.method,state.duration);
+  var end = dateOfDay(state.duration);
+  var counts = {};
+  plan.forEach(function(d){ counts[d.chapters] = (counts[d.chapters]||0)+1; });
+  var rhythm = Object.keys(counts).sort().map(function(k){
+    return counts[k] + " dias de " + k + (k==="1" ? " capítulo" : " capítulos");
+  }).join(" · ");
+  var done = doneCount();
+  document.getElementById("planSummary").innerHTML =
+    '<dl class="kv">' +
+    "<div><dt>Plano escolhido</dt><dd>" + methodName() + " · " + state.duration + " dias</dd></div>" +
+    "<div><dt>Ritmo de leitura</dt><dd>" + esc(rhythm) + "</dd></div>" +
+    "<div><dt>Primeiro dia</dt><dd>Dia 1 · " + esc(dayLabel(plan[0])) + "</dd></div>" +
+    "<div><dt>Último dia</dt><dd>Dia " + state.duration + " · " + esc(dayLabel(plan[state.duration-1])) + "</dd></div>" +
+    "<div><dt>Início</dt><dd>" + esc(fmtShort(parseDate(state.startDate))) + "</dd></div>" +
+    "<div><dt>Conclusão prevista</dt><dd>" + esc(fmtShort(end)) + "</dd></div>" +
+    "<div><dt>Seu progresso neste plano</dt><dd>" + done + " de " + state.duration + " dias</dd></div>" +
+    "<div><dt>Estudos semanais</dt><dd>" + Math.ceil(state.duration/7) + " semanas</dd></div>" +
+    "</dl>" +
+    '<div class="btnrow" style="margin-top:18px"><button class="btn primary" id="goReading" type="button">Ir para a leitura</button>' +
+    '<span class="small">Trocar de método ou de ritmo não apaga nada: cada plano guarda seu próprio progresso e suas anotações.</span></div>';
+  document.getElementById("goReading").addEventListener("click", function(){
+    viewDay = null; showView("inicio");
+  });
+
+  var cov = coverage(state.method,state.duration);
+  var ok = cov.chapters === 1189 && cov.books === 66;
+  document.getElementById("coverageCheck").innerHTML =
+    '<div class="notice"><strong>Conferência automática deste plano:</strong> ' +
+    cov.books + " livros e " + cov.chapters.toLocaleString("pt-BR") + " capítulos distribuídos nos " +
+    state.duration + " dias" + (ok ? " — nenhum livro ou capítulo omitido. ✓" : " — atenção: cobertura incompleta.") + "</div>";
+}
+document.querySelectorAll("#methodChoices .choice").forEach(function(c){
+  c.addEventListener("click", function(){
+    state.method = c.dataset.method; viewDay = null; saveState(); renderPlans();
+  });
+});
+document.querySelectorAll("#durationChoices .choice").forEach(function(c){
+  c.addEventListener("click", function(){
+    state.duration = +c.dataset.duration; viewDay = null; saveState(); renderPlans();
+  });
+});
+document.getElementById("startDate").addEventListener("change", function(e){
+  if(e.target.value){ state.startDate = e.target.value; saveState(); renderPlans(); }
+});
+document.getElementById("startTodayBtn").addEventListener("click", function(){
+  state.startDate = fmtDateInput(new Date()); saveState(); renderPlans();
+});
+document.getElementById("start2027Btn").addEventListener("click", function(){
+  state.startDate = "2027-01-01"; saveState(); renderPlans();
+});
+
+/* ---------- JORNADA ---------- */
+var journeyFilter = "todos";
+function renderJourney(){
+  var plan = buildPlan(state.method,state.duration);
+  var ps = planState(), done = doneCount();
+  var pct = Math.round(done/state.duration*100);
+  var next = firstIncomplete(), streak = currentStreak();
+  var tIdx = todayIndex();
+  var notesCount = Object.keys(ps.notes).length;
+
+  var months = {}, order = [];
+  plan.forEach(function(d){
+    var dt = dateOfDay(d.day);
+    var key = dt.getFullYear() + "-" + dt.getMonth();
+    if(!months[key]){ months[key] = {date:dt, days:[]}; order.push(key); }
+    months[key].days.push(d);
+  });
+  var monthFmt = new Intl.DateTimeFormat("pt-BR",{month:"long",year:"numeric"});
+
+  var html =
+    '<div class="jstats">' +
+      '<div class="jstat"><b>' + pct + '%</b><span>da jornada concluída</span></div>' +
+      '<div class="jstat"><b>' + done + " / " + state.duration + '</b><span>dias de leitura</span></div>' +
+      '<div class="jstat"><b>' + chaptersDone().toLocaleString("pt-BR") + '</b><span>de 1.189 capítulos lidos</span></div>' +
+      '<div class="jstat"><b>' + (streak > 0 ? streak : "—") + '</b><span>' +
+        (streak === 1 ? "dia em sequência" : "dias em sequência") + "</span></div>" +
+    "</div>" +
+    '<div class="btnrow">' +
+      '<button class="btn primary" id="jContinue" type="button">' +
+        (done >= state.duration ? "Rever o último dia" : "Continuar no Dia " + next + " · " + esc(dayLabel(plan[next-1]))) + "</button>" +
+      (tIdx >= 1 && tIdx <= state.duration
+        ? '<button class="btn" id="jToday" type="button">Dia de hoje (' + tIdx + ")</button>" : "") +
+    "</div>" +
+    '<p class="small" style="margin-top:14px">Plano ' + methodName().toLowerCase() + " de " + state.duration +
+      " dias · início em " + esc(fmtShort(parseDate(state.startDate))) +
+      " · conclusão prevista em " + esc(fmtShort(dateOfDay(state.duration))) +
+      " · " + notesCount + (notesCount === 1 ? " dia com anotação" : " dias com anotações") + ".</p>" +
+
+    '<div class="fieldrow" style="margin-top:20px">' +
+      '<div><label for="bookJump">Ir para um livro</label><select id="bookJump">' +
+        '<option value="">Escolha um dos 66 livros…</option>' +
+        BOOKS.map(function(b,i){ return '<option value="' + i + '">' + esc(b[0]) + " (" + b[2] + " cap.)</option>"; }).join("") +
+      "</select></div>" +
+      '<div><label>Mostrar</label><div class="btnrow" role="group" aria-label="Filtrar dias">' +
+        ["todos","concluidos","pendentes"].map(function(f){
+          var label = f === "todos" ? "Todos" : f === "concluidos" ? "Concluídos" : "Pendentes";
+          return '<button class="btn small-btn' + (journeyFilter===f ? " primary" : "") +
+            '" data-filter="' + f + '" type="button">' + label + "</button>";
+        }).join("") +
+      "</div></div>" +
+    "</div>" +
+    '<div class="legend"><span><i class="done"></i>Concluído</span>' +
+    '<span><i class="cur"></i>Você está aqui</span>' +
+    '<span><i></i>Pendente</span><span>● = dia de hoje pelo calendário</span></div>';
+
+  order.forEach(function(key){
+    var m = months[key];
+    var mDone = m.days.filter(function(d){ return ps.done[d.day]; }).length;
+    html += '<div class="month"><h3>' + esc(monthFmt.format(m.date)) +
+      "<span>" + mDone + " de " + m.days.length + " dias concluídos</span></h3><div class='cells'>";
+    m.days.forEach(function(d){
+      var isDone = !!ps.done[d.day];
+      var dim = (journeyFilter === "concluidos" && !isDone) || (journeyFilter === "pendentes" && isDone);
+      var cls = "cell" + (isDone ? " done" : "") + (d.day === next && done < state.duration ? " current" : "") +
+                (d.day === tIdx ? " today" : "") + (dim ? " dim" : "");
+      var dt = dateOfDay(d.day);
+      html += '<button class="' + cls + '" data-day="' + d.day + '" type="button" aria-label="Dia ' + d.day +
+        ", " + esc(dayLabel(d)) + (isDone ? ", concluído" : "") + '">' + d.day +
+        "<small>" + dt.getDate() + "/" + (dt.getMonth()+1) + "</small></button>";
+    });
+    html += "</div></div>";
+  });
+
+  html +=
+    '<div class="panel" style="margin-top:34px"><h3>Seus dados neste aparelho</h3>' +
+    "<p class='small'>Progresso e anotações ficam salvos apenas neste navegador. Exporte uma cópia para guardar ou levar para outro aparelho; importe para restaurar. Apagar os dados do navegador apaga o registro local.</p>" +
+    '<div class="btnrow">' +
+      '<button class="btn small-btn" id="exportBtn" type="button">Exportar meus dados</button>' +
+      '<label class="btn small-btn" for="importFile" style="cursor:pointer">Importar dados</label>' +
+      '<input type="file" id="importFile" accept="application/json,.json" hidden>' +
+      '<button class="btn small-btn ghost" id="resetBtn" type="button">Apagar progresso e anotações</button>' +
+    '</div><p class="small" id="dataMsg" style="margin-top:12px"></p></div>';
+
+  document.getElementById("journeyArea").innerHTML = html;
+
+  document.getElementById("jContinue").addEventListener("click", function(){
+    showView("inicio"); goDay(done >= state.duration ? state.duration : next);
+  });
+  var jt = document.getElementById("jToday");
+  if(jt) jt.addEventListener("click", function(){ showView("inicio"); goDay(tIdx); });
+  document.querySelectorAll("#journeyArea .cell").forEach(function(c){
+    c.addEventListener("click", function(){ showView("inicio"); goDay(+c.dataset.day); });
+  });
+  document.querySelectorAll("#journeyArea [data-filter]").forEach(function(b){
+    b.addEventListener("click", function(){ journeyFilter = b.dataset.filter; renderJourney(); });
+  });
+  document.getElementById("bookJump").addEventListener("change", function(e){
+    if(e.target.value === "") return;
+    var bi = +e.target.value, found = null;
+    plan.forEach(function(d){
+      if(found === null && d.items.some(function(it){ return it.b === bi; })) found = d.day;
+    });
+    if(found){ showView("inicio"); goDay(found); }
+  });
+  document.getElementById("exportBtn").addEventListener("click", function(){
+    var blob = new Blob([JSON.stringify({app:"biblia-em-seu-contexto-2027",exportedAt:new Date().toISOString(),state:state},null,2)],
+      {type:"application/json"});
+    downloadBlob(blob, "biblia-em-seu-contexto-2027-meus-dados.json");
+    document.getElementById("dataMsg").textContent = "Cópia exportada. Guarde o arquivo em lugar seguro — ele contém suas anotações.";
+  });
+  document.getElementById("importFile").addEventListener("change", function(e){
+    var file = e.target.files[0]; if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var data = JSON.parse(reader.result);
+        var s = data.state || data;
+        if(!s || typeof s !== "object" || !s.plans) throw new Error("formato");
+        state = s;
+        state.method = state.method || "canonico";
+        state.duration = state.duration || 365;
+        state.startDate = state.startDate || "2027-01-01";
+        viewDay = null; saveState(); renderJourney();
+        document.getElementById("dataMsg").textContent = "Dados importados com sucesso.";
+      }catch(err){
+        document.getElementById("dataMsg").textContent = "Não consegui ler esse arquivo. Confira se é a cópia exportada por esta página.";
+      }
+    };
+    reader.readAsText(file);
+  });
+  var resetArmed = false;
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    if(!resetArmed){
+      resetArmed = true;
+      this.textContent = "Tem certeza? Toque de novo para apagar tudo";
+      return;
+    }
+    state.plans = {}; viewDay = null; saveState(); renderJourney();
+  });
+}
+function downloadBlob(blob, name){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+
+/* ---------- ESTUDOS SEMANAIS ---------- */
+function weeks(){
+  var plan = buildPlan(state.method,state.duration), out = [];
+  for(var i=0;i<plan.length;i+=7) out.push(plan.slice(i,i+7));
+  return out;
+}
+function weekBooks(wk){
+  var seen = {}, out = [];
+  wk.forEach(function(d){ dayBooks(d).forEach(function(bi){
+    if(!seen[bi]){ seen[bi]=1; out.push(bi); }
+  }); });
+  return out;
+}
+function weekRangeLabel(wk){
+  return "Dias " + wk[0].day + "–" + wk[wk.length-1].day + " · " +
+    dayLabel(wk[0]) + " → " + dayLabel(wk[wk.length-1]);
+}
+function renderStudies(){
+  var wks = weeks(), ps = planState();
+  var current = Math.max(1, Math.min(wks.length, ps.week || Math.ceil(firstIncomplete()/7)));
+  ps.week = current;
+
+  document.getElementById("weekList").innerHTML = wks.map(function(wk,i){
+    var bs = weekBooks(wk).map(function(bi){ return BOOKS[bi][0]; }).join(", ");
+    return '<button class="weekbtn" data-week="' + (i+1) + '" type="button" aria-current="' +
+      (i+1 === current ? "true" : "false") + '"><b>Semana ' + (i+1) + "</b><span>" +
+      esc(bs) + "</span></button>";
+  }).join("");
+  document.querySelectorAll("#weekList .weekbtn").forEach(function(b){
+    b.addEventListener("click", function(){ setWeek(+b.dataset.week); });
+  });
+
+  var sel = document.getElementById("weekSelect");
+  sel.innerHTML = wks.map(function(wk,i){
+    return '<option value="' + (i+1) + '"' + (i+1===current ? " selected" : "") +
+      ">Semana " + (i+1) + " — " + esc(weekBooks(wk).map(function(bi){return BOOKS[bi][0];}).join(", ")) + "</option>";
+  }).join("");
+  document.getElementById("weekPrev").disabled = current <= 1;
+  document.getElementById("weekNext").disabled = current >= wks.length;
+
+  var wk = wks[current-1], bis = weekBooks(wk);
+  var themes = bis.map(function(bi){ return BOOKS[bi][5]; });
+  var themeTitle = themes.slice(0,2).join(" · ") + (themes.length > 2 ? " · …" : "");
+  var doneInWeek = wk.filter(function(d){ return ps.done[d.day]; }).length;
+
+  function perBook(field){
+    return bis.map(function(bi){
+      var b = BOOKS[bi];
+      return '<p class="booktag">' + esc(b[0]) + (field === 6 ? " · " + esc(b[4]) : "") +
+        "</p><p>" + esc(b[field]) + "</p>";
+    }).join("");
+  }
+  var connections = bis.map(function(bi){
+    return "<li><strong>" + esc(BOOKS[bi][0]) + ":</strong> " + esc(BOOKS[bi][10]) + "</li>";
+  }).join("");
+  var questions = bis.map(function(bi){
+    return "<li>" + esc(BOOKS[bi][8]) + "</li>";
+  }).join("");
+  var teachings = bis.map(function(bi){
+    return "<li><strong>" + esc(BOOKS[bi][5]) + "</strong> — " + esc(BOOKS[bi][7]) + "</li>";
+  }).join("");
+  var challengeBook = BOOKS[bis[bis.length-1]];
+  var readings = wk.map(function(d){
+    var mark = ps.done[d.day] ? "✓ " : "";
+    return '<button class="chip" data-goday="' + d.day + '" type="button" style="min-height:40px">' +
+      mark + "Dia " + d.day + " · " + esc(dayLabel(d)) + "</button>";
+  }).join(" ");
+
+  document.getElementById("weekArea").innerHTML =
+    '<div class="study-head">' +
+      '<p class="small" style="font-weight:700;letter-spacing:.1em;text-transform:uppercase">Semana ' + current +
+        " de " + wks.length + " · plano " + methodName().toLowerCase() + " de " + state.duration + " dias</p>" +
+      '<p class="reading">' + esc(themeTitle) + "</p>" +
+      '<p class="daymeta">' + esc(weekRangeLabel(wk)) + "<br>" +
+        esc(fmtShort(dateOfDay(wk[0].day))) + " a " + esc(fmtShort(dateOfDay(wk[wk.length-1].day))) +
+        " · " + doneInWeek + " de " + wk.length + " leituras concluídas nesta semana</p>" +
+      '<div class="btnrow" style="margin-top:14px">' + readings + "</div>" +
+    "</div>" +
+    '<div class="guide">' +
+      "<section><span class='no'>01</span><h3>Contexto histórico e cultural</h3>" + perBook(6) + "</section>" +
+      "<section><span class='no'>02</span><h3>Explicação dos textos da semana</h3>" + perBook(7) + "</section>" +
+      "<section><span class='no'>03</span><h3>Ensinamentos essenciais</h3><ul class='clean'>" + teachings + "</ul></section>" +
+      "<section><span class='no'>04</span><h3>Conexões bíblicas</h3><p class='small'>Leia estes trechos ao lado da leitura da semana e observe como a Bíblia conversa consigo mesma:</p><ul class='clean'>" + connections + "</ul></section>" +
+      "<section><span class='no'>05</span><h3>Perguntas para discussão</h3><ul class='clean'>" + questions +
+        "<li>O que esta semana de leitura revelou sobre o caráter de Deus?</li>" +
+        "<li>Que verdade destes textos a nossa comunidade precisa viver de forma mais visível?</li></ul></section>" +
+      "<section><span class='no'>06</span><h3>Desafio prático da semana</h3><p>" + esc(challengeBook[9]) + "</p>" +
+        "<p class='small'>Combine o desafio com alguém do seu grupo ou da sua casa e conversem no fim da semana sobre como foi. Estudo que não vira vida fica só na cabeça: leia, compreenda, viva.</p></section>" +
+    "</div>";
+
+  document.querySelectorAll("#weekArea [data-goday]").forEach(function(b){
+    b.addEventListener("click", function(){ showView("inicio"); goDay(+b.dataset.goday); });
+  });
+}
+function setWeek(n){
+  var wks = weeks();
+  planState().week = Math.max(1, Math.min(wks.length, n));
+  saveState(); renderStudies();
+}
+document.getElementById("weekPrev").addEventListener("click", function(){ setWeek(planState().week - 1); });
+document.getElementById("weekNext").addEventListener("click", function(){ setWeek(planState().week + 1); });
+document.getElementById("weekSelect").addEventListener("change", function(e){ setWeek(+e.target.value); });
+
+/* ---------- IGREJA: baixar o index.html para o GitHub Pages ---------- */
+document.getElementById("downloadBtn").addEventListener("click", function(){
+  var clone = document.documentElement.cloneNode(true);
+  /* limpa estados transitórios para o arquivo nascer limpo para cada leitor */
+  var note = clone.querySelector("#noteBox"); if(note) note.textContent = "";
+  ["#continueCard","#dayArea","#journeyArea","#weekArea","#weekList","#planSummary","#coverageCheck"]
+    .forEach(function(sel){ var el = clone.querySelector(sel); if(el) el.innerHTML = ""; });
+  clone.querySelectorAll(".view").forEach(function(v){
+    v.classList.toggle("active", v.id === "view-inicio");
+  });
+  clone.querySelectorAll(".tab").forEach(function(t){
+    t.setAttribute("aria-selected", t.dataset.view === "inicio" ? "true" : "false");
+  });
+  var html = "<!doctype html>\n" + clone.outerHTML;
+  downloadBlob(new Blob([html], {type:"text/html;charset=utf-8"}), "index.html");
+});
+
+/* ---------- início ---------- */
+renderHome();
+</script>
+</body>
+</html>
